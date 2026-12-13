@@ -5,7 +5,7 @@ import { ThemeProvider } from "@/components/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "HambaPaw", template: "%s · HambaPaw" },
+  title: { default: "Ambletail", template: "%s · Ambletail" },
   description: "Bookings, live GPS walks, report cards and payments for dog walkers and pet sitters.",
 };
 

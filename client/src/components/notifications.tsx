@@ -8,8 +8,8 @@ import { Button } from "./ui/button";
 import type { Notice } from "@/lib/notifications";
 import { cn } from "@/lib/utils";
 
-const KEY = "hambapaw:seen";
-const ALERTED = "hambapaw:alerted";
+const KEY = "ambletail:seen";
+const ALERTED = "ambletail:alerted";
 
 // "Seen" ids live in this browser's localStorage, shared across tabs.
 const read = (key: string): string[] => {

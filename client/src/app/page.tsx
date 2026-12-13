@@ -105,7 +105,7 @@ export default function Landing() {
       </section>
 
       <section id="features" className={`${wrap} scroll-mt-24 py-16`}>
-        <p className="text-sm font-semibold tracking-widest text-brand-ink">WHY HAMBAPAW WINS</p>
+        <p className="text-sm font-semibold tracking-widest text-brand-ink">WHY AMBLETAIL WINS</p>
         <h2 className="mt-3 max-w-3xl text-4xl font-bold sm:text-5xl">Everything the big US apps do, made for how you actually work.</h2>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, text }, i) => (
@@ -163,7 +163,7 @@ export default function Landing() {
         <Card className="relative overflow-hidden px-8 py-16 text-center">
           <div className="pointer-events-none absolute -top-64 left-1/2 size-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--fresh)_18%,transparent),transparent_65%)]" />
           <h2 className="relative text-4xl font-bold sm:text-5xl">Ready for the walk?</h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-lg text-muted">Try HambaPaw free for 14 days. Bring your clients over from WhatsApp and a spreadsheet in minutes.</p>
+          <p className="relative mx-auto mt-4 max-w-xl text-lg text-muted">Try Ambletail free for 14 days. Bring your clients over from WhatsApp and a spreadsheet in minutes.</p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-3.5">
             <Button size="lg" asChild><Link href="/sign-up">Start free trial</Link></Button>
             <Button size="lg" variant="outline" asChild><a href="#contact">Talk to us on WhatsApp</a></Button>
@@ -172,7 +172,7 @@ export default function Landing() {
       </section>
 
       <footer id="contact" className={`${wrap} flex flex-wrap justify-between gap-4 border-t border-line py-8 text-sm text-muted`}>
-        <span>HambaPaw · Made in Johannesburg · <em>Hamba</em> is isiZulu for &ldquo;go, walk&rdquo;</span>
+        <span>Ambletail · Made in Johannesburg</span>
         <span className="flex gap-6"><a href="#">Privacy (POPIA)</a><a href="#">Terms</a><a href="#">Contact</a></span>
       </footer>
     </div>
