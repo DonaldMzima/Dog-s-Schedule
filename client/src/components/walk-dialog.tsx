@@ -4,7 +4,8 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, useTransition
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Trash2, Undo2, X } from "lucide-react";
-import { deleteWalk, saveWalk, setWalkDone } from "@/app/actions";
+import { toast } from "sonner";
+import { deleteWalk, saveWalk, setWalkDone, type ActionState } from "@/app/actions";
 import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 
@@ -47,11 +48,16 @@ export function WalkDialog({ walk, suggestions, className, label, children }: Pr
     };
   }, [open]);
 
-  const run = (fn: () => Promise<{ ok: boolean; message: string } | void>) =>
+  const run = (fn: () => Promise<ActionState>) =>
     start(async () => {
-      const res = await fn();
-      if (res && !res.ok) return setError(res.message);
-      close();
+      try {
+        const res = await fn();
+        if (!res.ok) return setError(res.message);
+        toast.success(res.message);
+        close();
+      } catch {
+        toast.error("That didn't save. Please try again.");
+      }
     });
 
   return (

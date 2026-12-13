@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Empty } from "@/components/empty";
 import { Reveal } from "@/components/motion";
-import { ThemeToggle } from "@/components/theme";
 import { Button } from "@/components/ui/button";
 import { Avatar, Badge, Card } from "@/components/ui/card";
 import { WalkMap } from "@/components/walk-map";
@@ -25,7 +24,6 @@ export default async function PortalHome() {
         <WalkMap className="h-[300px]" live={next?.date === today} />
         <div className="absolute inset-x-5 top-5 flex items-center justify-between">
           <span className="rounded-full border border-line bg-bg/85 px-3.5 py-2 text-sm font-semibold backdrop-blur">Hi {user.name}</span>
-          <ThemeToggle />
         </div>
       </div>
       <div className="relative -mt-7 space-y-5 rounded-t-3xl bg-bg p-5">

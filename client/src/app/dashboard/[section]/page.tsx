@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Card } from "@/components/ui/card";
 
-const sections = { walkers: "Walkers", invoices: "Invoices" } as const;
+const sections = { invoices: "Invoices" } as const;
 
 export function generateStaticParams() {
   return Object.keys(sections).map((section) => ({ section }));

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
+import { AppToaster } from "@/components/app-toaster";
 import { ThemeProvider } from "@/components/theme";
 import "./globals.css";
 
@@ -18,7 +19,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <html lang="en" suppressHydrationWarning className="h-full antialiased">
         <body className="min-h-full font-sans">
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            {children}
+            <AppToaster />
+          </ThemeProvider>
         </body>
       </html>
     </ClerkProvider>
