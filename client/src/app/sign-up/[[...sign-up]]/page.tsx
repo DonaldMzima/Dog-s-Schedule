@@ -5,7 +5,7 @@ export default function Page() {
   return (
     <main className="grid min-h-screen place-items-center p-6">
       <Suspense>
-        <SignUp />
+        <SignUp path="/sign-up" />
       </Suspense>
     </main>
   );

@@ -28,7 +28,7 @@ export default function DashboardLayout({ children }: LayoutProps<"/dashboard">)
       </aside>
       <main className="min-w-0 flex-[999_1_560px] px-5 py-7 sm:px-8">
         <Suspense fallback={<Loading />}>
-          <RoleGate role="owner">{children}</RoleGate>
+          <RoleGate>{children}</RoleGate>
         </Suspense>
       </main>
     </div>

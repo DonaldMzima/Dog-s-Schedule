@@ -15,18 +15,19 @@ npm run dev
 | Path | Who | Notes |
 | --- | --- | --- |
 | `/` | Everyone | Landing page |
-| `/dashboard` | `owner` | Today, Schedule, Clients and dogs, Insights |
-| `/walker` | `walker` (and owner) | Today, Live walk |
-| `/portal` | `client` (and owner) | Live walk map, Report card, Book a walk |
+| `/sign-in`, `/sign-up` | Everyone | Clerk sign-in, then on to `/dashboard` |
+| `/dashboard` | Any signed-in user | Today, Schedule, Clients and dogs, Insights |
+| `/walker` | `walker` or `owner` | Today, Live walk |
+| `/portal` | Any signed-in user | Live walk map, Report card, Book a walk |
 
-Set a user's role in Clerk: **Users > user > Metadata > Public** `{ "role": "owner" }`.
-Users with no role are treated as `client` (least access).
+Every signed-in user sees and changes only their own walks, as before.
+To see everyone's walks, set **Clerk > Users > user > Metadata > Public** to `{ "role": "owner" }`.
 
 ## Security
 
 - `src/proxy.ts` blocks signed-out users from every app area and sets a Content Security Policy.
 - Each area checks the user's role on the server (`src/lib/auth.ts`).
-- All database calls run on the server (`src/lib/nhost.ts`). The Nhost admin secret never reaches the browser.
+- All database calls run on the server (`src/lib/nhost.ts`). Add `NHOST_ADMIN_SECRET` (server only) and then remove the public role's permissions in Hasura, so the database can only be reached through the app.
 - Server actions validate input with Zod and take the email from the session, never from the form.
 - Writes are scoped so clients can only change their own walks.
 - Security headers are set in `next.config.ts`.
