@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Check, Plus } from "lucide-react";
+import { WalkDialog } from "@/components/walk-dialog";
 import { setWalkDone } from "@/app/actions";
 import { Empty } from "@/components/empty";
 import { MotionDiv } from "@/components/motion";
@@ -9,7 +10,7 @@ import { Avatar, Badge, Card, Stat } from "@/components/ui/card";
 import { getSessionUser } from "@/lib/auth";
 import { addDays, formatDate, mondayOf, getToday } from "@/lib/dates";
 import { listSchedules } from "@/lib/schedules";
-import { groupBy } from "@/lib/stats";
+import { dogsOf, groupBy } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Today" };
@@ -26,11 +27,15 @@ export default async function TodayPage() {
   const overdue = walks.filter((w) => w.date < today && !w.isCompleted).toReversed();
   const upcoming = walks.filter((w) => w.date > today);
   const lanes = [...groupBy(todays, (w) => w.person)];
+  const suggestions = { walkers: [...new Set(walks.map((w) => w.person))].filter((w) => w !== "Unassigned"), pets: [...new Set(walks.flatMap(dogsOf))] };
 
   return (
     <div className="space-y-6">
       <PageHeader eyebrow={formatDate(today, { weekday: "long", day: "numeric", month: "long" })} title={`Hello, ${user.name}`}>
-        <Button asChild><Link href="/dashboard/schedule"><Plus className="size-4" aria-hidden /> New walk</Link></Button>
+        <WalkDialog walk={{ person: "", dog: "", date: today }} suggestions={suggestions}
+          className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand px-4 font-semibold text-on-brand transition hover:bg-brand-hover active:scale-[.98]">
+          <Plus className="size-4" aria-hidden /> New walk
+        </WalkDialog>
       </PageHeader>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -57,7 +62,7 @@ export default async function TodayPage() {
                     <MotionDiv key={w.id} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: li * 0.1 + i * 0.06 }}
                       className={cn("flex items-center justify-between gap-2 rounded-xl border bg-surface-2 p-3.5", w.isCompleted ? "border-line" : "border-brand")}>
                       <div className="min-w-0">
-                        <p className={cn("font-semibold", w.isCompleted && "text-muted line-through")}>{w.dog}</p>
+                        <WalkDialog walk={w} suggestions={suggestions} label={`Edit ${w.dog}`} className={cn("block text-left font-semibold hover:text-brand-ink", w.isCompleted && "text-muted line-through")}>{w.dog}</WalkDialog>
                         <Badge tone={w.isCompleted ? "fresh" : "brand"} className="mt-1">{w.isCompleted ? "Done" : "To do"}</Badge>
                       </div>
                       <form action={setWalkDone.bind(null, w.id, !w.isCompleted)}>

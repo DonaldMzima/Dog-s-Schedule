@@ -1,45 +1,65 @@
-# PawRoute web app
+# PawRoute
 
-Next.js 16 (App Router) · Tailwind v4 · Motion · Clerk · Nhost · dark and light mode.
+Scheduling software for dog walkers and pet sitters in South Africa. Owners plan walks on a calendar, walkers track
+walks with GPS, and pet parents book walks and get report cards they can share on WhatsApp.
 
-## Run it
+**Live:** https://pawroute-za.vercel.app
+
+Built with Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4, Motion, Clerk and Nhost (GraphQL).
+
+## Features
+
+| Area | Path | What you can do |
+| --- | --- | --- |
+| Landing page | `/` | Features, how it works, pricing (monthly or yearly), 14-day free trial sign-up |
+| Today | `/dashboard` | Today's walks by walker, mark walks done, overdue walks, the next 7 days |
+| Schedule | `/dashboard/schedule` | Week and month calendar. Click **+** on a day to add a walk, or click a walk to edit, complete or delete it in a pop-up |
+| Clients and pets | `/dashboard/clients` | Every pet with its walkers, walk count, last and next walk, history and quick booking |
+| Insights | `/dashboard/insights` | Walks per week, completion rate, active pets, most walked pets, walker stats |
+| Settings | `/dashboard/settings` | Dark or light mode, feedback form, Clerk profile |
+| Walker app | `/walker` | Today's walks and a live walk timer that measures distance from the phone's GPS |
+| Client portal | `/portal` | Next and recent walks, report cards, booking |
+
+Dark and light mode work everywhere. The colour palette is "Jacaranda and fynbos": jacaranda lilac and fynbos lime on
+plum-ink (dark) or warm paper (light).
+
+## Pricing
+
+Shown on the landing page. Payments are not connected yet, so every plan starts as a 14-day free trial with no card.
+
+| Plan | Monthly | Yearly (2 months free) | For |
+| --- | --- | --- | --- |
+| Solo | R149 | R1,490 | One walker, up to 30 clients |
+| Pack | R499 | R4,990 | Up to 8 walkers |
+| Business | R1,299 | R12,990 | Unlimited walkers and locations |
+
+## Run it locally
 
 ```bash
-cp .env.example .env.local   # fill in your keys, never commit this file
+cd client
+cp .env.example .env.local   # fill in the values, never commit this file
 npm install
 npm run dev
 ```
 
-## Areas and roles
+Environment variables (set the same ones in Vercel for Production and Preview):
 
-| Path | Who | Notes |
-| --- | --- | --- |
-| `/` | Everyone | Landing page |
-| `/sign-in`, `/sign-up` | Everyone | Clerk sign-in, then on to `/dashboard` |
-| `/dashboard` | Any signed-in user | Today, Schedule, Clients and dogs, Insights |
-| `/walker` | `walker` or `owner` | Today, Live walk |
-| `/portal` | Any signed-in user | Live walk map, Report card, Book a walk |
-
-Every signed-in user sees and changes only their own walks, as before.
-To see everyone's walks, set **Clerk > Users > user > Metadata > Public** to `{ "role": "owner" }`.
-
-## Security
-
-- `src/proxy.ts` blocks signed-out users from every app area and sets a Content Security Policy.
-- Each area checks the user's role on the server (`src/lib/auth.ts`).
-- All database calls run on the server (`src/lib/nhost.ts`). Add `NHOST_ADMIN_SECRET` (server only) and then remove the public role's permissions in Hasura, so the database can only be reached through the app.
-- Server actions validate input with Zod and take the email from the session, never from the form.
-- Writes are scoped so clients can only change their own walks.
-- Security headers are set in `next.config.ts`.
+| Name | Where it's used |
+| --- | --- |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk, in the browser |
+| `CLERK_SECRET_KEY` | Clerk, on the server only |
+| `NEXT_PUBLIC_NHOST_SUBDOMAIN`, `NEXT_PUBLIC_NHOST_REGION` | Builds the Nhost GraphQL address |
+| `NHOST_ADMIN_SECRET` (optional) | Server-only database access, so Hasura's public role can be locked down |
 
 ## Data
 
-Every screen reads the real Nhost `schedules` table (person = walker, dog, date, isCompleted, email):
+Walks live in the Nhost `schedules` table (`id`, `person` = walker, `dog` = pets, `date`, `isCompleted`, `email`).
+Feedback goes to the `feedback` table. Signed-in users see and change only their own walks; users with
+`{ "role": "owner" }` in Clerk public metadata see everyone's.
 
-- **Today:** today's walks by walker, overdue walks, the next 7 days
-- **Schedule:** week view; add, edit, mark done, delete
-- **Clients and dogs:** one row per dog with walkers, walk counts, last and next walk
-- **Insights:** walks per week, completion rate, active dogs, top dogs, walkers
-- **Walker app / portal:** today's walks, live walk timer with real GPS distance, bookings, report cards
+## Security
 
-Feedback saves to the `feedback` table.
+- `src/proxy.ts` signs users in before any app page and sets a Content Security Policy.
+- Every database call runs on the server (`src/lib/nhost.ts`); nothing talks to Nhost from the browser.
+- Server actions validate input with Zod, take the email from the session, and only touch the user's own rows.
+- Security headers (HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy) are set in `next.config.ts`.

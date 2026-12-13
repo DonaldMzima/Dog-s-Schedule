@@ -44,7 +44,7 @@ export default async function InsightsPage() {
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <Stat label="Walks this week" value={<NumberTicker value={last} />} note={signed(last - prev)} />
             <Stat label="Completion rate" value={<><NumberTicker value={pct(past.length - missed, past.length)} />%</>} tone="fresh" note="of walks up to today" />
-            <Stat label="Active dogs" value={<NumberTicker value={activeDogs} />} note="walked in the last 30 days" />
+            <Stat label="Active pets" value={<NumberTicker value={activeDogs} />} note="walked in the last 30 days" />
             <Stat label="Missed walks" value={missed} tone={missed ? "brand" : undefined} note="past walks not marked done" />
           </div>
 
@@ -70,7 +70,7 @@ export default async function InsightsPage() {
 
             <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-5">
               <Card className="p-6">
-                <h2 className="text-xl font-semibold">Most walked dogs</h2>
+                <h2 className="text-xl font-semibold">Most walked pets</h2>
                 <ul className="mt-4 space-y-3.5">
                   {dogCounts.map((d, i) => (
                     <li key={d.name}>
