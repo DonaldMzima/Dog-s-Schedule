@@ -10,7 +10,7 @@ export function Logo({ href = "/" }: { href?: string }) {
           <circle cx="18.5" cy="8.5" r="2.5" /><circle cx="23" cy="12" r="2.5" />
         </g>
       </svg>
-      PawRoute
+      HambaPaw
     </Link>
   );
 }

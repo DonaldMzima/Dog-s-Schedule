@@ -1,9 +1,11 @@
-# PawRoute
+# HambaPaw
+
+*Hamba* is isiZulu and isiXhosa for "go" or "walk", so the name means "walk, paw".
 
 Scheduling software for dog walkers and pet sitters in South Africa. Owners plan walks on a calendar, walkers track
 walks with GPS, and pet parents book walks and get report cards they can share on WhatsApp.
 
-**Live:** https://pawroute-za.vercel.app
+**Live:** https://hambapaw.vercel.app
 
 Built with Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4, Motion, Clerk and Nhost (GraphQL).
 
