@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --line: #dde2ee;
+  --ink: #0b1020;
+  --muted: #5a6480;
+  --amber: #ffb547;
+  --amber-ink: #9a5b00;
+  --mint: #0e8f66;
+  --danger: #c2334a;
+  --map: #e6ebf5;
+  --street: #d2d9e8;
+}
+
+.dark {
+  --bg: #0b1020;
+  --surface: #131a2e;
+  --surface-2: #1a2340;
+  --line: #26304d;
+  --ink: #eef1f8;
+  --muted: #9aa4bf;
+  --amber-ink: #ffb547;
+  --mint: #4be3b0;
+  --danger: #ff8a8a;
+  --map: #101731;
+  --street: #1e2847;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-mint: var(--mint);
+  --color-danger: var(--danger);
+  --color-map: var(--map);
+  --color-street: var(--street);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
