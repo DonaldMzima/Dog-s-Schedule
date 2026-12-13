@@ -1,130 +1,37 @@
-DogWalkSchedule Project Readme
+# PawRoute web app
 
-DogWalkSchedule is a web application built using Next.js, TypeScript, and Chakra UI that helps you manage and schedule dog walks. It utilizes GraphQL to store data in a database and provides a user-friendly interface to create and manage dog walk tasks. Each task includes information about the person responsible, the dog's name, and the scheduled date.
+Next.js 16 (App Router) · Tailwind v4 · Motion · Clerk · Nhost · dark and light mode.
 
-Table of Contents
-Installation
-Usage
-Technologies
-Features
-Contributing
-License
-Installation
-To get started with DogWalkSchedule on your local machine, follow these steps:
-
-Clone the repository:
-
-Copy code
-git clone https://github.com/yourusername/dog-walk-schedule.git
-Change into the project directory:
-
-Copy code
-cd dog-walk-schedule
-Install the project dependencies:
-
-Copy code
-npm install
-
-# or
-
-yarn install
-Set up the database:
-
-Configure your database connection in a .env file following the example in .env.example.
-Run the development server:
-
-Copy code
-npm run dev
-
-# or
-
-yarn dev
-Open your browser and access the application at http://localhost:3000.
-
-Usage
-DogWalkSchedule provides a simple and intuitive interface for managing dog walk tasks. Here are the basic usage instructions:
-
-Create a Task:
-
-Click on the "Add Task" button.
-Fill in the required information: Person responsible, Dog's name, and Date.
-Click the "Create Task" button.
-View Tasks:
-
-You can view all your scheduled dog walk tasks on the main dashboard.
-Edit or Delete Tasks:
-
-To edit a task, click on the edit icon (pencil) next to the task.
-To delete a task, click on the delete icon (trash can) next to the task.
-Filter Tasks:
-
-Use the filter options to narrow down tasks based on criteria such as person responsible or dog's name.
-GraphQL Backend:
-
-The application uses GraphQL to store and retrieve data. Ensure your GraphQL server is set up and configured correctly in the project.
-Technologies
-DogWalkSchedule is built using the following technologies:
-
-Next.js: A React framework for building server-rendered applications.
-TypeScript: A statically typed superset of JavaScript.
-Chakra UI: A component library for building user interfaces.
-GraphQL: A query language for APIs.
-Database: Use your preferred database system (e.g., PostgreSQL, MongoDB) and configure it in the project.
-Features
-Create, edit, and delete dog walk tasks.
-Filter tasks by person responsible or dog's name.
-User-friendly and responsive design.
-Integration with GraphQL for data storage and retrieval.
-Contributing
-If you'd like to contribute to DogWalkSchedule, please follow these guidelines:
-
-Fork the repository on GitHub.
-Clone your forked repository to your local machine.
-Create a new branch for your feature or bug fix: git checkout -b feature/my-feature.
-Make your changes, and test thoroughly.
-Commit your changes: git commit -m "Add my feature".
-Push your branch to your forked repository: git push origin feature/my-feature.
-Open a pull request on the original repository, describing your changes in detail.
-License
-This project is licensed under the MIT License. See the LICENSE file for details.
-
-Feel free to customize this readme template to fit your project's specific needs. Make sure to replace placeholder URLs, project names, and descriptions with actual information about your DogWalkSchedule project.
-
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
-
-## Getting Started
-
-First, run the development server:
+## Run it
 
 ```bash
+cp .env.example .env.local   # fill in your keys, never commit this file
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Areas and roles
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+| Path | Who | Notes |
+| --- | --- | --- |
+| `/` | Everyone | Landing page |
+| `/dashboard` | `owner` | Today, Schedule, Clients and dogs, Insights |
+| `/walker` | `walker` (and owner) | Today, Live walk |
+| `/portal` | `client` (and owner) | Live walk map, Report card, Book a walk |
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+Set a user's role in Clerk: **Users > user > Metadata > Public** `{ "role": "owner" }`.
+Users with no role are treated as `client` (least access).
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Security
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+- `src/proxy.ts` blocks signed-out users from every app area and sets a Content Security Policy.
+- Each area checks the user's role on the server (`src/lib/auth.ts`).
+- All database calls run on the server (`src/lib/nhost.ts`). The Nhost admin secret never reaches the browser.
+- Server actions validate input with Zod and take the email from the session, never from the form.
+- Writes are scoped so clients can only change their own walks.
+- Security headers are set in `next.config.ts`.
 
-## Learn More
+## Data
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Schedule and booking use the existing Nhost `schedules` table. The other screens use sample data from
+`src/lib/demo.ts` until the R1 tables (dogs, clients, walks, report cards) are created.
