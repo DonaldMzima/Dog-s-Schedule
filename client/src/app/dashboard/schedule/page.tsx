@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Check, ChevronLeft, ChevronRight, Trash2, Undo2 } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Pencil, Trash2, Undo2 } from "lucide-react";
 import { z } from "zod";
-import { deleteWalk, setWalkDone } from "@/app/actions";
+import { createWalk, deleteWalk, editWalk, setWalkDone } from "@/app/actions";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { WalkForm } from "@/components/walk-form";
 import { listSchedules } from "@/lib/schedules";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +37,12 @@ export default async function SchedulePage({ searchParams }: PageProps<"/dashboa
         <Button variant="outline" size="icon" asChild aria-label="Next week">
           <Link href={`?week=${iso(addDays(monday, 7))}`}><ChevronRight className="size-5" /></Link>
         </Button>
-        <Button asChild><Link href="/portal/book">+ New walk</Link></Button>
+        <details className="relative">
+          <summary className="flex h-11 cursor-pointer list-none items-center rounded-xl bg-amber px-4 font-semibold text-[#0b1020]">+ New walk</summary>
+          <Card className="absolute right-0 z-10 mt-2 w-72 p-4 shadow-2xl shadow-black/30">
+            <WalkForm action={createWalk} walk={{ person: "", dog: "", date: iso(days[0]) }} submit="Add walk" />
+          </Card>
+        </details>
       </PageHeader>
 
       <Card className="overflow-x-auto">
@@ -54,12 +60,20 @@ export default async function SchedulePage({ searchParams }: PageProps<"/dashboa
                     <li key={w.id} className={cn("rounded-xl border-l-[3px] bg-surface-2 p-2.5", w.isCompleted ? "border-mint opacity-70" : "border-amber")}>
                       <p className="text-xs font-semibold text-muted">{w.person}</p>
                       <p className={cn("text-sm font-semibold", w.isCompleted && "line-through")}>{w.dog}</p>
-                      <div className="mt-1.5 flex gap-1">
+                      <div className="mt-1.5 flex flex-wrap gap-1">
                         <form action={setWalkDone.bind(null, w.id, !w.isCompleted)}>
                           <Button variant="ghost" size="sm" className="h-7 px-2" aria-label={w.isCompleted ? "Mark not done" : "Mark done"}>
                             {w.isCompleted ? <Undo2 className="size-4" /> : <Check className="size-4" />}
                           </Button>
                         </form>
+                        <details className="order-last open:basis-full">
+                          <summary className="flex h-7 cursor-pointer list-none items-center rounded-lg px-2 text-muted hover:bg-surface hover:text-ink" aria-label="Edit walk">
+                            <Pencil className="size-4" />
+                          </summary>
+                          <div className="mt-2 rounded-xl border border-line bg-surface p-3">
+                            <WalkForm action={editWalk.bind(null, w.id)} walk={w} submit="Save" />
+                          </div>
+                        </details>
                         <form action={deleteWalk.bind(null, w.id)}>
                           <Button variant="ghost" size="sm" className="h-7 px-2 hover:text-danger" aria-label="Delete walk">
                             <Trash2 className="size-4" />
@@ -74,7 +88,7 @@ export default async function SchedulePage({ searchParams }: PageProps<"/dashboa
           })}
         </div>
       </Card>
-      <p className="text-sm text-muted">Walks come from your Nhost <code>schedules</code> table. Tick a walk to mark it done.</p>
+      <p className="text-sm text-muted">Add, edit, tick off or delete walks. Changes save to your Nhost <code>schedules</code> table.</p>
     </div>
   );
 }

@@ -39,6 +39,41 @@ export async function bookWalk(_prev: ActionState, form: FormData): Promise<Acti
 
 const idSchema = z.uuid();
 
+const walkSchema = z.object({
+  person: z.string().trim().min(1).max(60),
+  dog: z.string().trim().min(1).max(80),
+  date: z.iso.date(),
+});
+
+const read = (form: FormData) => walkSchema.safeParse(Object.fromEntries(["person", "dog", "date"].map((k) => [k, form.get(k)])));
+
+export async function createWalk(form: FormData) {
+  const user = await getSessionUser();
+  const walk = read(form);
+  if (!walk.success) return;
+  await gql(`mutation ($o: schedules_insert_input!) { insert_schedules_one(object: $o) { id } }`, { o: { ...walk.data, email: user.email } });
+  revalidatePath("/dashboard/schedule");
+}
+
+export async function editWalk(id: string, form: FormData) {
+  const user = await getSessionUser();
+  const walk = read(form);
+  if (!walk.success) return;
+  await gql(
+    `mutation ($where: schedules_bool_exp!, $set: schedules_set_input!) { update_schedules(where: $where, _set: $set) { affected_rows } }`,
+    { where: ownedBy(user, idSchema.parse(id)), set: walk.data },
+  );
+  revalidatePath("/dashboard/schedule");
+}
+
+export async function sendFeedback(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const user = await getSessionUser();
+  const message = z.string().trim().min(3).max(2000).safeParse(form.get("message"));
+  if (!message.success) return { ok: false, message: "Please write a short message." };
+  await gql(`mutation ($o: feedback_insert_input!) { insert_feedback_one(object: $o) { email } }`, { o: { email: user.email, message: message.data } });
+  return { ok: true, message: "Thanks! Your feedback was sent." };
+}
+
 export async function setWalkDone(id: string, done: boolean) {
   const user = await getSessionUser();
   await gql(
