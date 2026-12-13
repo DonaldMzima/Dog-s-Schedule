@@ -9,5 +9,5 @@ const tabs: NavItem[] = [
 ];
 
 export default function PortalLayout({ children }: LayoutProps<"/portal">) {
-  return <PhoneShell role="client" tabs={tabs} root="/portal">{children}</PhoneShell>;
+  return <PhoneShell tabs={tabs} root="/portal">{children}</PhoneShell>;
 }

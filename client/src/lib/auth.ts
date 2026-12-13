@@ -6,7 +6,7 @@ export type Role = "owner" | "walker" | "client";
 
 const HOME: Record<Role, string> = { owner: "/dashboard", walker: "/walker", client: "/portal" };
 
-/** Signed-in user plus role. Role lives in Clerk publicMetadata.role; defaults to the least privileged. */
+/** Signed-in user plus role. Role lives in Clerk publicMetadata.role (owner | walker); everyone else is a client and only sees their own walks. */
 export async function getSessionUser() {
   const user = await currentUser();
   if (!user) redirect("/sign-in");
