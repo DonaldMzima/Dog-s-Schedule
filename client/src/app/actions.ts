@@ -1,0 +1,58 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { getSessionUser } from "@/lib/auth";
+import { gql } from "@/lib/nhost";
+import { ownedBy } from "@/lib/schedules";
+
+export type ActionState = { ok: boolean; message: string };
+
+const bookingSchema = z.object({
+  service: z.enum(["Group walk", "Solo walk", "Puppy visit"]),
+  dogs: z.array(z.string().trim().min(1).max(40)).min(1).max(4),
+  date: z.iso.date(),
+  time: z.string().regex(/^\d{2}:\d{2}$/),
+  repeat: z.boolean(),
+});
+
+export async function bookWalk(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const user = await getSessionUser();
+  const parsed = bookingSchema.safeParse({
+    service: form.get("service"),
+    dogs: form.getAll("dogs"),
+    date: form.get("date"),
+    time: form.get("time"),
+    repeat: form.get("repeat") === "on",
+  });
+  if (!parsed.success) return { ok: false, message: "Please choose a service, at least one dog, a day and a time." };
+
+  const { dogs, date } = parsed.data;
+  // Email comes from the session, never from the form.
+  await gql(
+    `mutation ($o: schedules_insert_input!) { insert_schedules_one(object: $o) { id } }`,
+    { o: { person: user.name, dog: dogs.join(", "), date, email: user.email } },
+  );
+  revalidatePath("/dashboard/schedule");
+  return { ok: true, message: "Walk booked. We'll confirm on WhatsApp." };
+}
+
+const idSchema = z.uuid();
+
+export async function setWalkDone(id: string, done: boolean) {
+  const user = await getSessionUser();
+  await gql(
+    `mutation ($where: schedules_bool_exp!, $done: Boolean!) { update_schedules(where: $where, _set: { isCompleted: $done }) { affected_rows } }`,
+    { where: ownedBy(user, idSchema.parse(id)), done: z.boolean().parse(done) },
+  );
+  revalidatePath("/dashboard/schedule");
+}
+
+export async function deleteWalk(id: string) {
+  const user = await getSessionUser();
+  await gql(
+    `mutation ($where: schedules_bool_exp!) { delete_schedules(where: $where) { affected_rows } }`,
+    { where: ownedBy(user, idSchema.parse(id)) },
+  );
+  revalidatePath("/dashboard/schedule");
+}
