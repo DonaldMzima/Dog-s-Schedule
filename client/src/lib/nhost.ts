@@ -3,12 +3,12 @@ import { serverEnv } from "./env";
 
 type GqlResponse<T> = { data?: T; errors?: { message: string }[] };
 
-/** Server-side GraphQL call to Nhost. The admin secret never reaches the browser. */
+/** Server-side GraphQL call to Nhost. Runs only on the server, so any secret stays out of the browser. */
 export async function gql<T>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
-  const { NHOST_GRAPHQL_URL, NHOST_ADMIN_SECRET } = serverEnv();
-  const res = await fetch(NHOST_GRAPHQL_URL, {
+  const { graphqlUrl, adminSecret } = serverEnv();
+  const res = await fetch(graphqlUrl, {
     method: "POST",
-    headers: { "content-type": "application/json", "x-hasura-admin-secret": NHOST_ADMIN_SECRET },
+    headers: { "content-type": "application/json", ...(adminSecret && { "x-hasura-admin-secret": adminSecret }) },
     body: JSON.stringify({ query, variables }),
     cache: "no-store",
   });

@@ -7,6 +7,8 @@ export default clerkMiddleware(
     if (isProtected(req)) await auth.protect();
   },
   {
+    signInUrl: "/sign-in",
+    signUpUrl: "/sign-up",
     // Clerk merges its own domains into this policy.
     contentSecurityPolicy: {
       directives: {
