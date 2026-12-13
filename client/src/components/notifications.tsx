@@ -35,7 +35,7 @@ export function NotificationBell({ notices, align = "left" }: { notices: Notice[
     if (permission !== "granted") return;
     const alerted = new Set(read(ALERTED));
     const fresh = unread.filter((n) => !alerted.has(n.id)).slice(0, 3);
-    for (const n of fresh) new Notification(n.title, { body: n.body, tag: n.id, icon: "/favicon.ico" });
+    for (const n of fresh) new Notification(n.title, { body: n.body, tag: n.id, icon: "/icon.svg" });
     if (fresh.length) write(ALERTED, [...alerted, ...fresh.map((n) => n.id)]);
   }, [permission, unread]);
 
