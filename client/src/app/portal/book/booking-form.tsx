@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const services = [
-  { name: "Group walk", detail: "60 min · up to 4 dogs" },
+  { name: "Group walk", detail: "60 min · up to 4 pets" },
   { name: "Solo walk", detail: "30 or 45 min" },
 ];
 const times = ["07:00", "08:00", "10:00", "12:30", "14:00", "16:00"];
@@ -34,7 +34,7 @@ export function BookingForm({ dogs, days }: { dogs: string[]; days: { iso: strin
       </fieldset>
 
       <fieldset>
-        <legend className="text-sm text-muted">Dogs</legend>
+        <legend className="text-sm text-muted">Pets</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {dogs.map((d, i) => (
             <label key={d} className={cn(chip, "flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3.5 font-semibold")}>
@@ -42,7 +42,7 @@ export function BookingForm({ dogs, days }: { dogs: string[]; days: { iso: strin
               <span className="grid size-6 place-items-center rounded-full bg-brand text-xs text-on-brand">{d[0]}</span>{d}
             </label>
           ))}
-          <input name="dogs" placeholder={dogs.length ? "Another dog" : "Your dog's name"} maxLength={40}
+          <input name="dogs" placeholder={dogs.length ? "Another pet" : "Your pet's name"} maxLength={40}
             className="min-w-0 flex-1 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm outline-none focus:border-brand" />
         </div>
       </fieldset>

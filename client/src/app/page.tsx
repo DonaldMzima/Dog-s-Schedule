@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { CreditCard, MapPin, RefreshCw, Route, Users, WifiOff } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { Float, ScrollProgress, Spotlight, StaggerText } from "@/components/fx";
 import { Reveal, NumberTicker } from "@/components/motion";
+import { Pricing } from "@/components/pricing";
 import { ThemeToggle } from "@/components/theme";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,7 +12,7 @@ import { WalkMap } from "@/components/walk-map";
 const features = [
   { icon: RefreshCw, title: "WhatsApp built in", text: "Walk started, walk done and report card messages go straight to your clients' WhatsApp." },
   { icon: MapPin, title: "Live GPS walks", text: "Clients watch the route draw in real time. Proof of every walk, stamped with the time." },
-  { icon: Users, title: "Smart pack planner", text: "Group walks that respect which dogs get along, with a limit on dogs per walker." },
+  { icon: Users, title: "Smart pack planner", text: "Group walks that respect which pets get along, with a limit on pets per walker." },
   { icon: Route, title: "Routes in the right order", text: "The day's stops sorted by suburb and drive time, so walkers spend less time in traffic." },
   { icon: CreditCard, title: "Local payments", text: "Card, instant EFT and debit orders through PayFast, Yoco or Paystack, in Rand." },
   { icon: WifiOff, title: "Works offline", text: "No signal or load-shedding? The walk keeps recording and syncs when you're back online." },
@@ -24,21 +26,24 @@ const steps = [
 
 const audiences = [
   { label: "For owners", title: "Run the whole business from one board", items: ["Drag-and-drop schedule", "Staff, roles and payroll reports", "Automatic invoices and reminders"] },
-  { label: "For walkers", title: "Your day, in walking order", items: ["Gate codes and dog notes at hand", "One-tap start and end", "Emergency button and vet on file"] },
-  { label: "For pet parents", title: "See every step your dog takes", items: ["Live walk map", "Photo report cards to share", "Book and pay in a few taps"] },
+  { label: "For walkers", title: "Your day, in walking order", items: ["Gate codes and pet notes at hand", "One-tap start and end", "Emergency button and vet on file"] },
+  { label: "For pet parents", title: "See every step your pet takes", items: ["Live walk map", "Photo report cards to share", "Book and pay in a few taps"] },
 ];
 
 const wrap = "mx-auto max-w-6xl px-6 sm:px-8";
 
 export default function Landing() {
   return (
-    <div className="overflow-hidden">
-      <header className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-6`}>
+    <div className="overflow-x-clip">
+      <ScrollProgress />
+      <div className="sticky top-0 z-40 border-b border-transparent bg-bg/70 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/60">
+      <header className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-4`}>
         <Logo />
         <nav className="flex gap-7 text-[15px] text-muted">
           <a href="#features" className="hover:text-ink">Features</a>
           <a href="#how" className="hover:text-ink">How it works</a>
           <a href="#who" className="hover:text-ink">Who it&apos;s for</a>
+          <a href="#pricing" className="hover:text-ink">Pricing</a>
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
@@ -46,28 +51,31 @@ export default function Landing() {
           <Button asChild><Link href="/sign-up">Start free trial</Link></Button>
         </div>
       </header>
+      </div>
 
       <section className={`${wrap} relative grid items-center gap-14 py-16 lg:grid-cols-2 lg:py-24`}>
         <div className="pointer-events-none absolute -right-20 -top-16 size-[620px] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brand)_24%,transparent),transparent_65%)]" />
         <Reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2 text-sm text-muted">
-            <span className="size-2 rounded-full bg-fresh" /> Built for dog walkers in South Africa
+            <span className="size-2 rounded-full bg-fresh" /> Built for dog walkers and pet sitters in South Africa
           </span>
           <h1 className="mt-6 text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl">
-            Every walk tracked, shared and <span className="text-brand-ink">wagging.</span>
+            <StaggerText text="Every walk tracked, shared and" />
+            <span className="inline-block bg-gradient-to-r from-brand-ink to-fresh bg-clip-text text-transparent">wagging.</span>
           </h1>
           <p className="mt-6 max-w-lg text-xl leading-relaxed text-muted">
             Bookings, walker routes, live GPS walks, photo report cards and payments in one app. Your clients get WhatsApp updates; you get your evenings back.
           </p>
           <div className="mt-9 flex flex-wrap gap-3.5">
             <Button size="lg" asChild><Link href="/sign-up">Start your 14-day trial</Link></Button>
-            <Button size="lg" variant="outline" asChild><Link href="/portal">Watch a live walk</Link></Button>
+            <Button size="lg" variant="outline" asChild><a href="#pricing">See pricing</a></Button>
           </div>
           <p className="mt-4 text-sm text-muted">No card needed. Import your clients from a spreadsheet.</p>
         </Reveal>
 
         <Reveal delay={0.15} className="relative h-[520px]">
-          <Card className="absolute left-0 top-0 w-[min(420px,100%)] overflow-hidden">
+          <Float className="absolute left-0 top-0 w-[min(420px,100%)]">
+          <Card className="overflow-hidden shadow-2xl shadow-brand/10">
             <WalkMap className="h-[360px]" />
             <div className="flex items-center justify-between p-5">
               <div>
@@ -77,7 +85,9 @@ export default function Landing() {
               <span className="rounded-full bg-fresh/15 px-3 py-1.5 text-xs font-semibold text-fresh">LIVE</span>
             </div>
           </Card>
-          <Card className="absolute bottom-0 right-0 w-64 p-5 shadow-2xl shadow-black/30">
+          </Float>
+          <Float delay={1.5} className="absolute bottom-0 right-0 w-64">
+          <Card className="p-5 shadow-2xl shadow-black/30">
             <p className="text-sm text-muted">Report card</p>
             <p className="mt-1.5 font-display text-2xl font-semibold">Best walk this week</p>
             <div className="mt-4 grid grid-cols-3 gap-2 text-center">
@@ -90,34 +100,35 @@ export default function Landing() {
             </div>
             <p className="mt-4 text-sm text-muted">Mood: zoomies all the way home</p>
           </Card>
+          </Float>
         </Reveal>
       </section>
 
-      <section id="features" className={`${wrap} py-16`}>
+      <section id="features" className={`${wrap} scroll-mt-24 py-16`}>
         <p className="text-sm font-semibold tracking-widest text-brand-ink">WHY PAWROUTE WINS</p>
         <h2 className="mt-3 max-w-3xl text-4xl font-bold sm:text-5xl">Everything the big US apps do, made for how you actually work.</h2>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, text }, i) => (
             <Reveal key={title} delay={i * 0.06}>
-              <Card className="h-full p-7 transition-transform hover:-translate-y-1">
-                <span className={`flex size-11 items-center justify-center rounded-xl ${i % 2 ? "bg-fresh/15 text-fresh" : "bg-brand/15 text-brand-ink"}`}>
+              <Spotlight className="h-full p-7">
+                <span className={`flex size-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${i % 2 ? "bg-fresh/15 text-fresh" : "bg-brand/15 text-brand-ink"}`}>
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <h3 className="mt-5 text-xl font-semibold">{title}</h3>
                 <p className="mt-2.5 leading-relaxed text-muted">{text}</p>
-              </Card>
+              </Spotlight>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section id="how" className={`${wrap} py-16`}>
+      <section id="how" className={`${wrap} scroll-mt-24 py-16`}>
         <h2 className="text-4xl font-bold sm:text-5xl">From booking to bark in three steps.</h2>
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {steps.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.1}>
-              <li className={`border-t-2 p-7 ${i === 1 ? "border-fresh" : "border-brand"}`}>
-                <span className="font-display text-6xl font-bold text-line">0{i + 1}</span>
+              <li className={`group border-t-2 p-7 transition-colors hover:bg-surface/60 ${i === 1 ? "border-fresh" : "border-brand"}`}>
+                <span className="font-display text-6xl font-bold text-line transition-colors duration-300 group-hover:text-brand-ink">0{i + 1}</span>
                 <h3 className="mt-2 text-2xl font-semibold">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{s.text}</p>
               </li>
@@ -126,19 +137,26 @@ export default function Landing() {
         </ol>
       </section>
 
-      <section id="who" className={`${wrap} py-16`}>
+      <section id="who" className={`${wrap} scroll-mt-24 py-16`}>
         <h2 className="text-4xl font-bold sm:text-5xl">One app, three happy people.</h2>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {audiences.map((a, i) => (
             <Reveal key={a.label} delay={i * 0.1}>
-              <Card className="h-full p-8">
+              <Spotlight className="h-full p-8">
                 <p className={`text-sm font-semibold uppercase ${i === 1 ? "text-fresh" : "text-brand-ink"}`}>{a.label}</p>
                 <h3 className="mt-2.5 text-2xl font-semibold">{a.title}</h3>
                 <ul className="mt-4 list-disc space-y-2 pl-5 text-muted">{a.items.map((t) => <li key={t}>{t}</li>)}</ul>
-              </Card>
+              </Spotlight>
             </Reveal>
           ))}
         </div>
+      </section>
+
+      <section id="pricing" className={`${wrap} scroll-mt-24 py-16`}>
+        <p className="text-center text-sm font-semibold tracking-widest text-brand-ink">PRICING</p>
+        <h2 className="mx-auto mt-3 max-w-2xl text-center text-4xl font-bold sm:text-5xl">Simple Rand pricing. Every plan starts free.</h2>
+        <p className="mx-auto mt-4 max-w-xl text-center text-lg text-muted">Try any plan free for 14 days, then pick the one that fits the size of your pack.</p>
+        <div className="mt-10"><Pricing /></div>
       </section>
 
       <section className={`${wrap} pb-24 pt-8`}>

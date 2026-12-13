@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/theme";
 const items: NavItem[] = [
   { href: "/dashboard", label: "Today", icon: "LayoutGrid" },
   { href: "/dashboard/schedule", label: "Schedule", icon: "CalendarDays" },
-  { href: "/dashboard/clients", label: "Clients and dogs", icon: "Users" },
+  { href: "/dashboard/clients", label: "Clients and pets", icon: "Users" },
   { href: "/dashboard/walkers", label: "Walkers", icon: "UserRound" },
   { href: "/dashboard/invoices", label: "Invoices", icon: "FileText" },
   { href: "/dashboard/insights", label: "Insights", icon: "BarChart3" },

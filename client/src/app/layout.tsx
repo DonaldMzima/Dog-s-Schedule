@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "PawRoute", template: "%s · PawRoute" },
-  description: "Bookings, live GPS walks, report cards and payments for dog walking businesses.",
+  description: "Bookings, live GPS walks, report cards and payments for dog walkers and pet sitters.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

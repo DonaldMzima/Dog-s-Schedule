@@ -2,17 +2,17 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { Empty } from "@/components/empty";
 import { PageHeader } from "@/components/page-header";
-import { Button } from "@/components/ui/button";
+import { WalkDialog } from "@/components/walk-dialog";
 import { Avatar, Badge, Card } from "@/components/ui/card";
 import { addDays, formatDate, getToday } from "@/lib/dates";
 import { listSchedules } from "@/lib/schedules";
 import { pct, summariseDogs } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "Clients and dogs" };
+export const metadata = { title: "Clients and pets" };
 
 export default async function ClientsPage({ searchParams }: PageProps<"/dashboard/clients">) {
-  const { dog: picked, q } = await searchParams;
+  const { pet: picked, q } = await searchParams;
   const today = await getToday();
   const all = summariseDogs(await listSchedules(addDays(today, -365), addDays(today, 90)), today);
   const query = typeof q === "string" ? q.trim().toLowerCase() : "";
@@ -20,28 +20,30 @@ export default async function ClientsPage({ searchParams }: PageProps<"/dashboar
   const selected = all.find((d) => d.name === picked) ?? dogs[0];
   const active = (d: (typeof all)[number]) => Boolean(d.next || (d.last && d.last >= addDays(today, -30)));
   const walkers = new Set(all.flatMap((d) => d.walkers));
+  const suggestions = { walkers: [...walkers].filter((w) => w !== "Unassigned"), pets: all.map((d) => d.name) };
+  const primary = "inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 font-semibold text-on-brand transition hover:bg-brand-hover active:scale-[.98]";
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow={`${all.length} dogs · ${walkers.size} walkers`} title="Clients and dogs">
-        <Button asChild><Link href="/dashboard/schedule">+ New walk</Link></Button>
+      <PageHeader eyebrow={`${all.length} pets · ${walkers.size} walkers`} title="Clients and pets">
+        <WalkDialog walk={{ person: "", dog: "", date: today }} suggestions={suggestions} className={primary}>+ New walk</WalkDialog>
       </PageHeader>
 
       {all.length === 0 ? (
-        <Empty title="No dogs yet" text="Every dog you add to a walk shows up here with its walk history." />
+        <Empty title="No pets yet" text="Every pet you add to a walk shows up here with its walk history." />
       ) : (
         <div className="flex flex-wrap gap-5">
           <section className="min-w-0 flex-[2_1_600px] space-y-3.5">
             <form className="flex items-center gap-2.5 rounded-xl border border-line bg-surface px-3.5 py-3">
               <Search className="size-4 text-muted" aria-hidden />
-              <label htmlFor="q" className="sr-only">Search dogs or walkers</label>
-              <input id="q" name="q" defaultValue={query} placeholder="Search dogs or walkers" className="flex-1 bg-transparent outline-none placeholder:text-muted" />
+              <label htmlFor="q" className="sr-only">Search pets or walkers</label>
+              <input id="q" name="q" defaultValue={query} placeholder="Search pets or walkers" className="flex-1 bg-transparent outline-none placeholder:text-muted" />
             </form>
             <Card className="overflow-x-auto">
               <table className="w-full min-w-[720px] text-left text-sm">
                 <thead className="text-xs uppercase tracking-wide text-muted">
                   <tr className="[&>th]:px-4 [&>th]:py-3.5 [&>th]:font-semibold">
-                    <th scope="col">Dog</th><th scope="col">Walked by</th><th scope="col">Walks</th>
+                    <th scope="col">Pet</th><th scope="col">Walked by</th><th scope="col">Walks</th>
                     <th scope="col">Last walk</th><th scope="col">Next walk</th><th scope="col">Status</th>
                   </tr>
                 </thead>
@@ -49,7 +51,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/dashboar
                   {dogs.map((d) => (
                     <tr key={d.name} className={cn("border-t border-line hover:bg-surface-2 [&>td]:px-4 [&>td]:py-3", d.name === selected?.name && "bg-surface-2")}>
                       <th scope="row" className="px-4">
-                        <Link href={`?dog=${encodeURIComponent(d.name)}${query ? `&q=${encodeURIComponent(query)}` : ""}`} className="flex items-center gap-2.5 font-semibold hover:text-brand-ink">
+                        <Link href={`?pet=${encodeURIComponent(d.name)}${query ? `&q=${encodeURIComponent(query)}` : ""}`} className="flex items-center gap-2.5 font-semibold hover:text-brand-ink">
                           <Avatar name={d.name} className="size-7 text-xs" />{d.name}
                         </Link>
                       </th>
@@ -81,14 +83,16 @@ export default async function ClientsPage({ searchParams }: PageProps<"/dashboar
               <ul className="mt-1">
                 {selected.walks.slice(0, 8).map((w) => (
                   <li key={w.id} className="flex items-center justify-between gap-2 border-b border-line py-2 text-sm last:border-0">
-                    <span>{formatDate(w.date)} · {w.person}</span>
+                    <WalkDialog walk={w} suggestions={suggestions} className="text-left hover:text-brand-ink">{formatDate(w.date)} · {w.person}</WalkDialog>
                     <Badge tone={w.isCompleted ? "fresh" : w.date < today ? "danger" : "brand"}>
                       {w.isCompleted ? "Done" : w.date < today ? "Missed" : "Booked"}
                     </Badge>
                   </li>
                 ))}
               </ul>
-              <Button className="mt-6 w-full" asChild><Link href="/dashboard/schedule">Book a walk for {selected.name}</Link></Button>
+              <WalkDialog walk={{ person: selected.walkers[0] ?? "", dog: selected.name, date: today }} suggestions={suggestions} className={`${primary} mt-6 w-full`}>
+                Book a walk for {selected.name}
+              </WalkDialog>
             </Card>
           )}
         </div>

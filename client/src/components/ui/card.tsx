@@ -7,7 +7,7 @@ export function Card({ className, ...props }: React.ComponentProps<"div">) {
 
 export function Stat({ label, value, tone, note }: { label: string; value: React.ReactNode; tone?: "fresh" | "brand"; note?: string }) {
   return (
-    <Card className="p-5">
+    <Card className="p-5 transition duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-xl hover:shadow-brand/5">
       <p className="text-sm text-muted">{label}</p>
       <p className={cn("mt-1 font-display text-4xl font-bold", tone === "fresh" && "text-fresh", tone === "brand" && "text-brand-ink")}>{value}</p>
       {note && <p className="mt-1 text-sm text-muted">{note}</p>}
