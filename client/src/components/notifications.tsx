@@ -8,8 +8,8 @@ import { Button } from "./ui/button";
 import type { Notice } from "@/lib/notifications";
 import { cn } from "@/lib/utils";
 
-const KEY = "pawroute:seen";
-const ALERTED = "pawroute:alerted";
+const KEY = "ambletail:seen";
+const ALERTED = "ambletail:alerted";
 
 // "Seen" ids live in this browser's localStorage, shared across tabs.
 const read = (key: string): string[] => {
@@ -35,7 +35,7 @@ export function NotificationBell({ notices, align = "left" }: { notices: Notice[
     if (permission !== "granted") return;
     const alerted = new Set(read(ALERTED));
     const fresh = unread.filter((n) => !alerted.has(n.id)).slice(0, 3);
-    for (const n of fresh) new Notification(n.title, { body: n.body, tag: n.id, icon: "/favicon.ico" });
+    for (const n of fresh) new Notification(n.title, { body: n.body, tag: n.id, icon: "/icon.svg" });
     if (fresh.length) write(ALERTED, [...alerted, ...fresh.map((n) => n.id)]);
   }, [permission, unread]);
 
