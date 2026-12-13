@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Card } from "@/components/ui/card";
 
-const tabs = { messages: "Messages", me: "Me" } as const;
+const tabs = { messages: "Messages" } as const;
 
 export function generateStaticParams() {
   return Object.keys(tabs).map((tab) => ({ tab }));

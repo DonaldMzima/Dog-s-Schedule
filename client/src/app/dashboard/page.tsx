@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { Check, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { WalkDialog } from "@/components/walk-dialog";
-import { setWalkDone } from "@/app/actions";
+import { DoneButton } from "@/components/done-button";
 import { Empty } from "@/components/empty";
 import { MotionDiv } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
-import { Button } from "@/components/ui/button";
 import { Avatar, Badge, Card, Stat } from "@/components/ui/card";
 import { getSessionUser } from "@/lib/auth";
 import { addDays, formatDate, mondayOf, getToday } from "@/lib/dates";
@@ -65,11 +64,7 @@ export default async function TodayPage() {
                         <WalkDialog walk={w} suggestions={suggestions} label={`Edit ${w.dog}`} className={cn("block text-left font-semibold hover:text-brand-ink", w.isCompleted && "text-muted line-through")}>{w.dog}</WalkDialog>
                         <Badge tone={w.isCompleted ? "fresh" : "brand"} className="mt-1">{w.isCompleted ? "Done" : "To do"}</Badge>
                       </div>
-                      <form action={setWalkDone.bind(null, w.id, !w.isCompleted)}>
-                        <Button variant={w.isCompleted ? "ghost" : "outline"} size="sm" aria-label={w.isCompleted ? "Mark not done" : "Mark done"}>
-                          <Check className="size-4" />
-                        </Button>
-                      </form>
+                      <DoneButton id={w.id} done={w.isCompleted} />
                     </MotionDiv>
                   ))}
                 </Card>
@@ -89,7 +84,7 @@ export default async function TodayPage() {
                   <li key={w.id} className="flex items-center gap-2.5">
                     <span className="size-2 shrink-0 rounded-full bg-brand" />
                     <span className="flex-1">{w.dog} with {w.person} on {formatDate(w.date)} wasn&apos;t marked done.</span>
-                    <form action={setWalkDone.bind(null, w.id, true)}><Button variant="ghost" size="sm" aria-label="Mark done"><Check className="size-4" /></Button></form>
+                    <DoneButton id={w.id} done={false} subtle />
                   </li>
                 ))}
                 {overdue.length > 5 && <li className="text-muted">+{overdue.length - 5} more on the <Link href="/dashboard/schedule" className="underline">schedule</Link></li>}

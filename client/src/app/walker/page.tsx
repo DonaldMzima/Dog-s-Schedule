@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Empty } from "@/components/empty";
 import { MotionDiv, ProgressRing } from "@/components/motion";
-import { ThemeToggle } from "@/components/theme";
 import { Button } from "@/components/ui/button";
 import { Avatar, Card } from "@/components/ui/card";
 import { getSessionUser } from "@/lib/auth";
@@ -22,7 +21,7 @@ export default async function WalkerToday() {
     <div className="space-y-5 p-5">
       <header className="flex items-center justify-between">
         <div><p className="text-sm text-muted">Today</p><h1 className="text-3xl font-bold">Hi {user.name}</h1></div>
-        <div className="flex items-center gap-1"><ThemeToggle />{walks.length > 0 && <ProgressRing done={done} total={walks.length} />}</div>
+        <div className="flex items-center gap-1">{walks.length > 0 && <ProgressRing done={done} total={walks.length} />}</div>
       </header>
 
       {walks.length === 0 && <Empty title="No walks today" text="Enjoy the day off. New walks will appear here." cta={false} />}

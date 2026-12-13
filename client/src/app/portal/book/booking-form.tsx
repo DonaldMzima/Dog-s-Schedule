@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "sonner";
 import { useActionState, useState } from "react";
 import { bookWalk, type ActionState } from "@/app/actions";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,11 @@ const full = new Set(["07:00", "14:00"]);
 const chip = "cursor-pointer rounded-2xl border border-line bg-surface transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand";
 
 export function BookingForm({ dogs, days }: { dogs: string[]; days: { iso: string; day: string; num: string }[] }) {
-  const [state, action, pending] = useActionState<ActionState, FormData>(bookWalk, { ok: false, message: "" });
+  const [state, action, pending] = useActionState<ActionState, FormData>(async (prev, form) => {
+    const res = await bookWalk(prev, form);
+    (res.ok ? toast.success : toast.error)(res.message);
+    return res;
+  }, { ok: false, message: "" });
   const [service, setService] = useState(services[0].name);
 
   return (
