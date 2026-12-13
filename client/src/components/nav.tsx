@@ -25,7 +25,7 @@ export function SideNav({ items, root }: { items: NavItem[]; root: string }) {
           href={href}
           aria-current={isActive(path, href, root) ? "page" : undefined}
           className={cn(
-            "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[15px] text-muted hover:text-ink",
+            "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[15px] text-muted transition-all hover:translate-x-0.5 hover:bg-surface-2/60 hover:text-ink",
             isActive(path, href, root) && "bg-surface-2 text-ink [&_svg]:text-brand-ink",
           )}
         >

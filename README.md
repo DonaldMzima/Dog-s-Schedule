@@ -1,5 +1,8 @@
-# PawRoute (Dog's Schedule)
+# PawRoute
 
-Software for dog walking businesses: bookings, live GPS walks, report cards and payments.
+Scheduling software for dog walkers and pet sitters: calendar scheduling, live GPS walks, report cards and a client
+booking portal, with dark and light mode.
 
-The app lives in [`client/`](client/README.md). See that README to run it.
+**Live:** https://pawroute-za.vercel.app
+
+The app is in [`client/`](client/README.md). That README covers features, pricing, setup and security.

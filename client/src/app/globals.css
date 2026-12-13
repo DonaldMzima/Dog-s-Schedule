@@ -72,3 +72,22 @@ h1, h2, h3 {
     transition: none !important;
   }
 }
+
+/* Rotating gradient border for the highlighted plan */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-border {
+  to { --angle: 360deg; }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--brand) 35%, transparent);
+}

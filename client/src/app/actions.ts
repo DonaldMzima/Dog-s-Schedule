@@ -25,7 +25,7 @@ export async function bookWalk(_prev: ActionState, form: FormData): Promise<Acti
     time: form.get("time"),
     repeat: form.get("repeat") === "on",
   });
-  if (!parsed.success) return { ok: false, message: "Please choose a service, at least one dog, a day and a time." };
+  if (!parsed.success) return { ok: false, message: "Please choose a service, at least one pet, a day and a time." };
 
   const { dogs, date } = parsed.data;
   // Email comes from the session, never from the form.
@@ -47,23 +47,21 @@ const walkSchema = z.object({
 
 const read = (form: FormData) => walkSchema.safeParse(Object.fromEntries(["person", "dog", "date"].map((k) => [k, form.get(k)])));
 
-export async function createWalk(form: FormData) {
+/** Adds a walk (no id) or updates one the user owns. */
+export async function saveWalk(id: string | null, form: FormData): Promise<ActionState> {
   const user = await getSessionUser();
   const walk = read(form);
-  if (!walk.success) return;
-  await gql(`mutation ($o: schedules_insert_input!) { insert_schedules_one(object: $o) { id } }`, { o: { ...walk.data, email: user.email } });
+  if (!walk.success) return { ok: false, message: "Add a walker, at least one pet and a date." };
+  if (id) {
+    await gql(
+      `mutation ($where: schedules_bool_exp!, $set: schedules_set_input!) { update_schedules(where: $where, _set: $set) { affected_rows } }`,
+      { where: ownedBy(user, idSchema.parse(id)), set: walk.data },
+    );
+  } else {
+    await gql(`mutation ($o: schedules_insert_input!) { insert_schedules_one(object: $o) { id } }`, { o: { ...walk.data, email: user.email } });
+  }
   revalidatePath("/", "layout");
-}
-
-export async function editWalk(id: string, form: FormData) {
-  const user = await getSessionUser();
-  const walk = read(form);
-  if (!walk.success) return;
-  await gql(
-    `mutation ($where: schedules_bool_exp!, $set: schedules_set_input!) { update_schedules(where: $where, _set: $set) { affected_rows } }`,
-    { where: ownedBy(user, idSchema.parse(id)), set: walk.data },
-  );
-  revalidatePath("/", "layout");
+  return { ok: true, message: id ? "Walk updated." : "Walk added." };
 }
 
 export async function sendFeedback(_prev: ActionState, form: FormData): Promise<ActionState> {
