@@ -34,5 +34,12 @@ To see everyone's walks, set **Clerk > Users > user > Metadata > Public** to `{ 
 
 ## Data
 
-Schedule and booking use the existing Nhost `schedules` table. The other screens use sample data from
-`src/lib/demo.ts` until the R1 tables (dogs, clients, walks, report cards) are created.
+Every screen reads the real Nhost `schedules` table (person = walker, dog, date, isCompleted, email):
+
+- **Today:** today's walks by walker, overdue walks, the next 7 days
+- **Schedule:** week view; add, edit, mark done, delete
+- **Clients and dogs:** one row per dog with walkers, walk counts, last and next walk
+- **Insights:** walks per week, completion rate, active dogs, top dogs, walkers
+- **Walker app / portal:** today's walks, live walk timer with real GPS distance, bookings, report cards
+
+Feedback saves to the `feedback` table.

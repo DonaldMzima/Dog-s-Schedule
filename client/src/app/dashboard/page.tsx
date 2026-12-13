@@ -1,87 +1,109 @@
 import Link from "next/link";
-import { Plus, Route } from "lucide-react";
+import { Check, Plus } from "lucide-react";
+import { setWalkDone } from "@/app/actions";
+import { Empty } from "@/components/empty";
 import { MotionDiv } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Avatar, Badge, Card, Stat } from "@/components/ui/card";
-import { WalkMap } from "@/components/walk-map";
 import { getSessionUser } from "@/lib/auth";
-import { alerts, lanes, type WalkStatus } from "@/lib/demo";
+import { addDays, formatDate, mondayOf, getToday } from "@/lib/dates";
+import { listSchedules } from "@/lib/schedules";
+import { groupBy } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Today" };
 
-const tone = { Done: "mint", Live: "amber", "Up next": "muted" } as const satisfies Record<WalkStatus, string>;
-
 export default async function TodayPage() {
   const user = await getSessionUser();
-  const all = lanes.flatMap((l) => l.walks);
-  const count = (s: WalkStatus) => all.filter((w) => w.status === s).length;
-  const today = new Intl.DateTimeFormat("en-ZA", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  const today = await getToday();
+  const walks = await listSchedules(addDays(today, -30), addDays(today, 7));
+
+  const todays = walks.filter((w) => w.date === today);
+  const done = todays.filter((w) => w.isCompleted).length;
+  const monday = mondayOf(today);
+  const thisWeek = walks.filter((w) => w.date >= monday && w.date <= addDays(monday, 6)).length;
+  const overdue = walks.filter((w) => w.date < today && !w.isCompleted).toReversed();
+  const upcoming = walks.filter((w) => w.date > today);
+  const lanes = [...groupBy(todays, (w) => w.person)];
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow={today} title={`Good morning, ${user.name}`}>
-        <Button variant="outline"><Route className="size-4" aria-hidden /> Optimise routes</Button>
+      <PageHeader eyebrow={formatDate(today, { weekday: "long", day: "numeric", month: "long" })} title={`Hello, ${user.name}`}>
         <Button asChild><Link href="/dashboard/schedule"><Plus className="size-4" aria-hidden /> New walk</Link></Button>
       </PageHeader>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Walks today" value={all.length} />
-        <Stat label="Done" value={count("Done")} tone="mint" />
-        <Stat label="Live right now" value={count("Live")} tone="amber" />
-        <Stat label="Booking requests" value={1} />
+        <Stat label="Walks today" value={todays.length} />
+        <Stat label="Done" value={done} tone="fresh" />
+        <Stat label="Still to do" value={todays.length - done} tone="brand" />
+        <Stat label="This week" value={thisWeek} />
       </div>
 
       <div className="flex flex-wrap gap-5">
         <section className="min-w-0 flex-[3_1_600px]">
           <h2 className="mb-3.5 text-xl font-semibold">Walker lanes</h2>
-          <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
-            {lanes.map((lane, li) => (
-              <Card key={lane.walker} className="flex flex-col gap-2.5 p-3.5">
-                <div className="flex items-center gap-2.5">
-                  <Avatar name={lane.walker} />
-                  <div>
-                    <p className="font-semibold">{lane.walker}</p>
-                    <p className="text-sm text-muted">{lane.area} · {lane.walks.length} walks</p>
+          {lanes.length === 0 ? (
+            <Empty title="No walks today" text="Walks booked for today will show here, grouped by walker." />
+          ) : (
+            <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+              {lanes.map(([walker, list], li) => (
+                <Card key={walker} className="flex flex-col gap-2.5 p-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <Avatar name={walker} />
+                    <div><p className="font-semibold">{walker}</p><p className="text-sm text-muted">{list.length} walk{list.length > 1 && "s"}</p></div>
                   </div>
-                </div>
-                {lane.walks.map((w, i) => (
-                  <MotionDiv
-                    key={w.time}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: li * 0.1 + i * 0.06 }}
-                    className={cn("rounded-xl border bg-surface-2 p-3.5", w.status === "Live" ? "border-amber" : "border-line")}
-                  >
-                    <div className="flex justify-between text-sm text-muted">{w.time}<Badge tone={tone[w.status]}>{w.status}</Badge></div>
-                    <p className="mt-1.5 font-semibold">{w.dogs}</p>
-                    <p className="text-sm text-muted">{w.service}</p>
-                  </MotionDiv>
-                ))}
-              </Card>
-            ))}
-          </div>
+                  {list.map((w, i) => (
+                    <MotionDiv key={w.id} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: li * 0.1 + i * 0.06 }}
+                      className={cn("flex items-center justify-between gap-2 rounded-xl border bg-surface-2 p-3.5", w.isCompleted ? "border-line" : "border-brand")}>
+                      <div className="min-w-0">
+                        <p className={cn("font-semibold", w.isCompleted && "text-muted line-through")}>{w.dog}</p>
+                        <Badge tone={w.isCompleted ? "fresh" : "brand"} className="mt-1">{w.isCompleted ? "Done" : "To do"}</Badge>
+                      </div>
+                      <form action={setWalkDone.bind(null, w.id, !w.isCompleted)}>
+                        <Button variant={w.isCompleted ? "ghost" : "outline"} size="sm" aria-label={w.isCompleted ? "Mark not done" : "Mark done"}>
+                          <Check className="size-4" />
+                        </Button>
+                      </form>
+                    </MotionDiv>
+                  ))}
+                </Card>
+              ))}
+            </div>
+          )}
         </section>
 
         <aside className="flex min-w-0 flex-[1_1_280px] flex-col gap-4">
-          <Card className="overflow-hidden">
-            <WalkMap className="h-48" />
-            <div className="p-4">
-              <p className="font-semibold">{count("Live")} walkers out</p>
-              <p className="text-sm text-muted">All walks running on time</p>
-            </div>
-          </Card>
           <Card className="p-4">
             <h3 className="font-semibold">Needs your attention</h3>
-            <ul className="mt-3 space-y-3 text-sm">
-              {alerts.map((a) => (
-                <li key={a.text} className="flex gap-2.5">
-                  <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", a.tone === "amber" ? "bg-amber" : "bg-muted")} />
-                  {a.text}
-                </li>
-              ))}
-            </ul>
+            {overdue.length === 0 ? (
+              <p className="mt-2 text-sm text-muted">Nothing overdue. Nice work.</p>
+            ) : (
+              <ul className="mt-3 space-y-2.5 text-sm">
+                {overdue.slice(0, 5).map((w) => (
+                  <li key={w.id} className="flex items-center gap-2.5">
+                    <span className="size-2 shrink-0 rounded-full bg-brand" />
+                    <span className="flex-1">{w.dog} with {w.person} on {formatDate(w.date)} wasn&apos;t marked done.</span>
+                    <form action={setWalkDone.bind(null, w.id, true)}><Button variant="ghost" size="sm" aria-label="Mark done"><Check className="size-4" /></Button></form>
+                  </li>
+                ))}
+                {overdue.length > 5 && <li className="text-muted">+{overdue.length - 5} more on the <Link href="/dashboard/schedule" className="underline">schedule</Link></li>}
+              </ul>
+            )}
+          </Card>
+          <Card className="p-4">
+            <h3 className="font-semibold">Coming up</h3>
+            {upcoming.length === 0 ? (
+              <p className="mt-2 text-sm text-muted">No walks booked for the next 7 days.</p>
+            ) : (
+              <ul className="mt-2">
+                {upcoming.slice(0, 6).map((w) => (
+                  <li key={w.id} className="flex justify-between gap-3 border-b border-line py-2 text-sm last:border-0">
+                    <span className="font-medium">{w.dog}</span><span className="text-muted">{formatDate(w.date)} · {w.person}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </Card>
         </aside>
       </div>

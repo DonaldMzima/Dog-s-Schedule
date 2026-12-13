@@ -12,10 +12,10 @@ export function WalkMap({ className, live = true }: { className?: string; live?:
       <g className="stroke-street" strokeWidth={14} fill="none">
         <path d="M0 80H420M0 220H420M120 0V360M300 0V360M0 330 420 150" />
       </g>
-      <rect x="150" y="110" width="120" height="80" rx="16" className="fill-mint/20" />
+      <rect x="150" y="110" width="120" height="80" rx="16" className="fill-fresh/20" />
       <motion.path
         d={ROUTE}
-        className="stroke-mint"
+        className="stroke-fresh"
         strokeWidth={5}
         fill="none"
         strokeLinecap="round"
@@ -27,12 +27,12 @@ export function WalkMap({ className, live = true }: { className?: string; live?:
       <circle cx="50" cy="300" r="7" className="fill-ink" />
       {live && (
         <motion.circle
-          cx="360" cy="80" r="8" fill="none" className="stroke-amber" strokeWidth={3}
+          cx="360" cy="80" r="8" fill="none" className="stroke-brand" strokeWidth={3}
           animate={{ r: [8, 24], opacity: [1, 0] }}
           transition={{ duration: 1.6, repeat: Infinity }}
         />
       )}
-      <circle cx="360" cy="80" r="9" className="fill-amber" />
+      <circle cx="360" cy="80" r="9" className="fill-brand" />
     </svg>
   );
 }

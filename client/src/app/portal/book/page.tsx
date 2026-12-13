@@ -1,26 +1,23 @@
-import { io } from "next/cache";
+import { addDays, formatDate, getToday } from "@/lib/dates";
+import { listSchedules } from "@/lib/schedules";
+import { dogsOf } from "@/lib/stats";
 import { BookingForm } from "./booking-form";
-
-/** The next 7 days, starting tomorrow. */
-function nextSevenDays() {
-  const fmt = new Intl.DateTimeFormat("en-ZA", { weekday: "short" });
-  return Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(Date.now() + (i + 1) * 864e5);
-    return { iso: d.toISOString().slice(0, 10), day: fmt.format(d), num: String(d.getUTCDate()) };
-  });
-}
 
 export const metadata = { title: "Book a walk" };
 
 export default async function BookPage() {
-  await io(); // dates depend on today, so render per request
-  const days = nextSevenDays();
+  const today = await getToday();
+  const past = await listSchedules(addDays(today, -365), addDays(today, 90));
+  const dogs = [...new Set(past.flatMap(dogsOf))];
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const iso = addDays(today, i + 1);
+    return { iso, day: formatDate(iso, { weekday: "short" }), num: formatDate(iso, { day: "numeric" }) };
+  });
 
   return (
     <div className="space-y-4 p-5">
       <h1 className="text-3xl font-bold">Book a walk</h1>
-      {/* Dogs come from the client's profile once the dogs table exists. */}
-      <BookingForm dogs={["Max", "Bella"]} days={days} />
+      <BookingForm dogs={dogs} days={days} />
     </div>
   );
 }

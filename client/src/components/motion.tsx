@@ -39,7 +39,7 @@ export function ProgressRing({ done, total }: { done: number; total: number }) {
     <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label={`${done} of ${total} walks done`}>
       <circle cx="32" cy="32" r="26" className="stroke-line" strokeWidth="7" fill="none" />
       <motion.circle
-        cx="32" cy="32" r="26" className="stroke-mint" strokeWidth="7" fill="none" strokeLinecap="round"
+        cx="32" cy="32" r="26" className="stroke-fresh" strokeWidth="7" fill="none" strokeLinecap="round"
         transform="rotate(-90 32 32)" strokeDasharray={circ}
         initial={{ strokeDashoffset: circ }} animate={{ strokeDashoffset: circ * (1 - done / total) }} transition={{ duration: 1 }}
       />
