@@ -1,12 +1,17 @@
 "use client";
 
+import { toast } from "sonner";
 import { useActionState } from "react";
 import { sendFeedback, type ActionState } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function FeedbackForm() {
-  const [state, action, pending] = useActionState<ActionState, FormData>(sendFeedback, { ok: false, message: "" });
+  const [state, action, pending] = useActionState<ActionState, FormData>(async (prev, form) => {
+    const res = await sendFeedback(prev, form);
+    (res.ok ? toast.success : toast.error)(res.message);
+    return res;
+  }, { ok: false, message: "" });
   return (
     <form action={action} className="space-y-3">
       <label className="block text-sm text-muted">

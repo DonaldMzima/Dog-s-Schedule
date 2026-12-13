@@ -72,20 +72,22 @@ export async function sendFeedback(_prev: ActionState, form: FormData): Promise<
   return { ok: true, message: "Thanks! Your feedback was sent." };
 }
 
-export async function setWalkDone(id: string, done: boolean) {
+export async function setWalkDone(id: string, done: boolean): Promise<ActionState> {
   const user = await getSessionUser();
   await gql(
     `mutation ($where: schedules_bool_exp!, $done: Boolean!) { update_schedules(where: $where, _set: { isCompleted: $done }) { affected_rows } }`,
     { where: ownedBy(user, idSchema.parse(id)), done: z.boolean().parse(done) },
   );
   revalidatePath("/", "layout");
+  return { ok: true, message: done ? "Walk marked done." : "Walk marked not done." };
 }
 
-export async function deleteWalk(id: string) {
+export async function deleteWalk(id: string): Promise<ActionState> {
   const user = await getSessionUser();
   await gql(
     `mutation ($where: schedules_bool_exp!) { delete_schedules(where: $where) { affected_rows } }`,
     { where: ownedBy(user, idSchema.parse(id)) },
   );
   revalidatePath("/", "layout");
+  return { ok: true, message: "Walk deleted." };
 }
