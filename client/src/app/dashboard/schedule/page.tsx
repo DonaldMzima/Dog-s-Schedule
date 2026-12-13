@@ -32,7 +32,7 @@ export default async function SchedulePage({ searchParams }: PageProps<"/dashboa
           <Link href={`?week=${addDays(monday, 7)}`}><ChevronRight className="size-5" /></Link>
         </Button>
         <details className="relative">
-          <summary className="flex h-11 cursor-pointer list-none items-center rounded-xl bg-amber px-4 font-semibold text-[#0b1020]">+ New walk</summary>
+          <summary className="flex h-11 cursor-pointer list-none items-center rounded-xl bg-brand px-4 font-semibold text-on-brand">+ New walk</summary>
           <Card className="absolute right-0 z-10 mt-2 w-72 p-4 shadow-2xl shadow-black/30">
             <WalkForm action={createWalk} walk={{ person: "", dog: "", date: today >= days[0] && today <= days[6] ? today : days[0] }} submit="Add walk" />
           </Card>
@@ -45,12 +45,12 @@ export default async function SchedulePage({ searchParams }: PageProps<"/dashboa
             const items = walks.filter((w) => w.date === key);
             return (
               <div key={key} className="min-h-[560px] border-l border-line first:border-l-0">
-                <p className={cn("border-b border-line py-3 text-center text-sm font-semibold", key === today ? "text-amber-ink" : "text-muted")}>
+                <p className={cn("border-b border-line py-3 text-center text-sm font-semibold", key === today ? "text-brand-ink" : "text-muted")}>
                   {day(key)}
                 </p>
                 <ul className="space-y-2 p-2">
                   {items.map((w) => (
-                    <li key={w.id} className={cn("rounded-xl border-l-[3px] bg-surface-2 p-2.5", w.isCompleted ? "border-mint opacity-70" : "border-amber")}>
+                    <li key={w.id} className={cn("rounded-xl border-l-[3px] bg-surface-2 p-2.5", w.isCompleted ? "border-fresh opacity-70" : "border-brand")}>
                       <p className="text-xs font-semibold text-muted">{w.person}</p>
                       <p className={cn("text-sm font-semibold", w.isCompleted && "line-through")}>{w.dog}</p>
                       <div className="mt-1.5 flex flex-wrap gap-1">

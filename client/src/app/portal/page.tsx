@@ -60,9 +60,9 @@ export default async function PortalHome() {
             <h2 className="text-lg font-semibold">Recent walks</h2>
             <div className="mt-2 space-y-2">{recent.map((w) => (
               <Link key={w.id} href={`/portal/report/${w.id}`}>
-                <Card className="flex items-center justify-between p-3.5 hover:border-amber">
+                <Card className="flex items-center justify-between p-3.5 hover:border-brand">
                   <div><p className="font-semibold">{w.dog}</p><p className="text-sm text-muted">{formatDate(w.date)} · {w.person}</p></div>
-                  <Badge tone="mint">Done</Badge>
+                  <Badge tone="fresh">Done</Badge>
                 </Card>
               </Link>
             ))}</div>

@@ -43,9 +43,9 @@ export default async function InsightsPage() {
         <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <Stat label="Walks this week" value={<NumberTicker value={last} />} note={signed(last - prev)} />
-            <Stat label="Completion rate" value={<><NumberTicker value={pct(past.length - missed, past.length)} />%</>} tone="mint" note="of walks up to today" />
+            <Stat label="Completion rate" value={<><NumberTicker value={pct(past.length - missed, past.length)} />%</>} tone="fresh" note="of walks up to today" />
             <Stat label="Active dogs" value={<NumberTicker value={activeDogs} />} note="walked in the last 30 days" />
-            <Stat label="Missed walks" value={missed} tone={missed ? "amber" : undefined} note="past walks not marked done" />
+            <Stat label="Missed walks" value={missed} tone={missed ? "brand" : undefined} note="past walks not marked done" />
           </div>
 
           <div className="flex flex-wrap gap-5">
@@ -57,8 +57,8 @@ export default async function InsightsPage() {
                   const current = i === WEEKS - 1;
                   return (
                     <div key={w.from} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-                      <span className={current ? "text-sm font-bold text-amber-ink" : "text-xs text-muted"}>{w.walks}</span>
-                      <MotionDiv className={current ? "w-full rounded-md bg-amber" : "w-full rounded-md bg-line"}
+                      <span className={current ? "text-sm font-bold text-brand-ink" : "text-xs text-muted"}>{w.walks}</span>
+                      <MotionDiv className={current ? "w-full rounded-md bg-brand" : "w-full rounded-md bg-line"}
                         initial={{ height: 0 }} whileInView={{ height: `${(w.walks / max) * 80}%` }} viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: i * 0.05 }} />
                       <span className="text-[11px] text-muted">{formatDate(w.from, { day: "numeric", month: "short" })}</span>
@@ -76,7 +76,7 @@ export default async function InsightsPage() {
                     <li key={d.name}>
                       <div className="flex justify-between text-sm"><span>{d.name}</span><span className="text-muted">{d.n} walks</span></div>
                       <div className="mt-1.5 h-2.5 rounded-full bg-surface-2">
-                        <MotionDiv className={i === 0 ? "h-full rounded-full bg-amber" : "h-full rounded-full bg-mint"}
+                        <MotionDiv className={i === 0 ? "h-full rounded-full bg-brand" : "h-full rounded-full bg-fresh"}
                           initial={{ width: 0 }} whileInView={{ width: `${(d.n / dogCounts[0].n) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.7 }} />
                       </div>
                     </li>
@@ -90,7 +90,7 @@ export default async function InsightsPage() {
                     <li key={w.name} className="flex items-center gap-3 border-b border-line py-2.5 last:border-0">
                       <Avatar name={w.name} className="bg-surface-2 text-ink" />
                       <div className="flex-1"><p className="font-semibold">{w.name}</p><p className="text-sm text-muted">{w.total} walks</p></div>
-                      <div className="text-right"><p className="font-semibold text-mint">{w.rate}%</p><p className="text-xs text-muted">done</p></div>
+                      <div className="text-right"><p className="font-semibold text-fresh">{w.rate}%</p><p className="text-xs text-muted">done</p></div>
                     </li>
                   ))}
                 </ul>

@@ -29,8 +29,8 @@ export default async function WalkerToday() {
 
       {next && (
         <MotionDiv initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-          <Card className="border-amber p-5">
-            <p className="text-sm font-semibold tracking-wide text-amber-ink">UP NEXT</p>
+          <Card className="border-brand p-5">
+            <p className="text-sm font-semibold tracking-wide text-brand-ink">UP NEXT</p>
             <div className="mt-4 flex items-center gap-3.5">
               <Avatar name={next.dog} className="size-14 rounded-2xl font-display text-2xl" />
               <div><h2 className="text-2xl font-semibold">{next.dog}</h2><p className="text-sm text-muted">With {next.person}</p></div>
@@ -50,7 +50,7 @@ export default async function WalkerToday() {
                   <p className={cn("font-semibold", w.isCompleted && "text-muted line-through")}>{w.dog}</p>
                   <p className="text-sm text-muted">{w.person}</p>
                 </div>
-                <span className={cn("text-xs font-semibold", w.isCompleted ? "text-mint" : "text-amber-ink")}>{w.isCompleted ? "Done" : "To do"}</span>
+                <span className={cn("text-xs font-semibold", w.isCompleted ? "text-fresh" : "text-brand-ink")}>{w.isCompleted ? "Done" : "To do"}</span>
               </li>
             ))}
           </ul>

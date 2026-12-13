@@ -49,7 +49,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/dashboar
                   {dogs.map((d) => (
                     <tr key={d.name} className={cn("border-t border-line hover:bg-surface-2 [&>td]:px-4 [&>td]:py-3", d.name === selected?.name && "bg-surface-2")}>
                       <th scope="row" className="px-4">
-                        <Link href={`?dog=${encodeURIComponent(d.name)}${query ? `&q=${encodeURIComponent(query)}` : ""}`} className="flex items-center gap-2.5 font-semibold hover:text-amber-ink">
+                        <Link href={`?dog=${encodeURIComponent(d.name)}${query ? `&q=${encodeURIComponent(query)}` : ""}`} className="flex items-center gap-2.5 font-semibold hover:text-brand-ink">
                           <Avatar name={d.name} className="size-7 text-xs" />{d.name}
                         </Link>
                       </th>
@@ -57,7 +57,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/dashboar
                       <td>{d.done}/{d.total}</td>
                       <td>{d.last ? formatDate(d.last) : "None"}</td>
                       <td>{d.next ? formatDate(d.next) : "None booked"}</td>
-                      <td><Badge tone={active(d) ? "mint" : "muted"}>{active(d) ? "Active" : "Inactive"}</Badge></td>
+                      <td><Badge tone={active(d) ? "fresh" : "muted"}>{active(d) ? "Active" : "Inactive"}</Badge></td>
                     </tr>
                   ))}
                 </tbody>
@@ -82,7 +82,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/dashboar
                 {selected.walks.slice(0, 8).map((w) => (
                   <li key={w.id} className="flex items-center justify-between gap-2 border-b border-line py-2 text-sm last:border-0">
                     <span>{formatDate(w.date)} · {w.person}</span>
-                    <Badge tone={w.isCompleted ? "mint" : w.date < today ? "danger" : "amber"}>
+                    <Badge tone={w.isCompleted ? "fresh" : w.date < today ? "danger" : "brand"}>
                       {w.isCompleted ? "Done" : w.date < today ? "Missed" : "Booked"}
                     </Badge>
                   </li>

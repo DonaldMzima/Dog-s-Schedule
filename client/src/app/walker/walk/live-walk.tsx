@@ -66,7 +66,7 @@ export function LiveWalk({ id, dog, done }: { id: string; dog: string; done: boo
         <div className="grid grid-cols-2 gap-2.5">
           {(Object.keys(log) as (keyof typeof log)[]).map((k) => (
             <Button key={k} variant="outline" className="h-auto flex-col py-3" disabled={ended} onClick={() => setLog((l) => ({ ...l, [k]: l[k] + 1 }))}>
-              <span className="font-display text-xl font-bold text-amber-ink">{log[k]}</span>{k}
+              <span className="font-display text-xl font-bold text-brand-ink">{log[k]}</span>{k}
             </Button>
           ))}
         </div>
@@ -76,14 +76,14 @@ export function LiveWalk({ id, dog, done }: { id: string; dog: string; done: boo
           <div className="mt-2 flex gap-2">
             {moods.map((m) => (
               <Button key={m} variant="outline" size="sm" aria-pressed={mood === m} onClick={() => setMood(m)}
-                className={cn("flex-1", mood === m && "border-amber bg-amber/15 text-amber-ink")}>{m}</Button>
+                className={cn("flex-1", mood === m && "border-brand bg-brand/15 text-brand-ink")}>{m}</Button>
             ))}
           </div>
         </fieldset>
 
         <div className="flex gap-2.5">
           <Button variant="danger" size="lg" aria-label="Emergency: call for help" asChild><a href="tel:10177">SOS</a></Button>
-          <Button variant="mint" size="lg" className="flex-1" disabled={ended || saving} onClick={end}>
+          <Button variant="fresh" size="lg" className="flex-1" disabled={ended || saving} onClick={end}>
             {ended ? "Walk marked done" : saving ? "Saving..." : "End walk and mark done"}
           </Button>
         </div>

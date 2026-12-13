@@ -32,7 +32,7 @@ export default async function ReportCard({ params }: PageProps<"/portal/report/[
       </div>
       <Reveal>
         <h1 className="text-3xl font-bold leading-tight">
-          {walk.dog} {walk.isCompleted ? <>had a <span className="text-amber-ink">great</span> walk</> : "is booked for a walk"}
+          {walk.dog} {walk.isCompleted ? <>had a <span className="text-brand-ink">great</span> walk</> : "is booked for a walk"}
         </h1>
       </Reveal>
       <Card className="overflow-hidden"><WalkMap className="h-44" live={false} /></Card>
@@ -46,11 +46,11 @@ export default async function ReportCard({ params }: PageProps<"/portal/report/[
       <Card className="flex items-center gap-3 p-4">
         <Avatar name={walk.person} />
         <div className="flex-1"><p className="font-semibold">{walk.person}</p><p className="text-sm text-muted">Walker</p></div>
-        <Badge tone={walk.isCompleted ? "mint" : "amber"}>{walk.isCompleted ? "Done" : "Booked"}</Badge>
+        <Badge tone={walk.isCompleted ? "fresh" : "brand"}>{walk.isCompleted ? "Done" : "Booked"}</Badge>
       </Card>
 
       {walk.isCompleted && (
-        <Button variant="mint" size="lg" className="w-full" asChild><a href={share} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></Button>
+        <Button variant="fresh" size="lg" className="w-full" asChild><a href={share} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></Button>
       )}
     </div>
   );

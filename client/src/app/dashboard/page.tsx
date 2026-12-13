@@ -35,8 +35,8 @@ export default async function TodayPage() {
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Stat label="Walks today" value={todays.length} />
-        <Stat label="Done" value={done} tone="mint" />
-        <Stat label="Still to do" value={todays.length - done} tone="amber" />
+        <Stat label="Done" value={done} tone="fresh" />
+        <Stat label="Still to do" value={todays.length - done} tone="brand" />
         <Stat label="This week" value={thisWeek} />
       </div>
 
@@ -55,10 +55,10 @@ export default async function TodayPage() {
                   </div>
                   {list.map((w, i) => (
                     <MotionDiv key={w.id} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: li * 0.1 + i * 0.06 }}
-                      className={cn("flex items-center justify-between gap-2 rounded-xl border bg-surface-2 p-3.5", w.isCompleted ? "border-line" : "border-amber")}>
+                      className={cn("flex items-center justify-between gap-2 rounded-xl border bg-surface-2 p-3.5", w.isCompleted ? "border-line" : "border-brand")}>
                       <div className="min-w-0">
                         <p className={cn("font-semibold", w.isCompleted && "text-muted line-through")}>{w.dog}</p>
-                        <Badge tone={w.isCompleted ? "mint" : "amber"} className="mt-1">{w.isCompleted ? "Done" : "To do"}</Badge>
+                        <Badge tone={w.isCompleted ? "fresh" : "brand"} className="mt-1">{w.isCompleted ? "Done" : "To do"}</Badge>
                       </div>
                       <form action={setWalkDone.bind(null, w.id, !w.isCompleted)}>
                         <Button variant={w.isCompleted ? "ghost" : "outline"} size="sm" aria-label={w.isCompleted ? "Mark not done" : "Mark done"}>
@@ -82,7 +82,7 @@ export default async function TodayPage() {
               <ul className="mt-3 space-y-2.5 text-sm">
                 {overdue.slice(0, 5).map((w) => (
                   <li key={w.id} className="flex items-center gap-2.5">
-                    <span className="size-2 shrink-0 rounded-full bg-amber" />
+                    <span className="size-2 shrink-0 rounded-full bg-brand" />
                     <span className="flex-1">{w.dog} with {w.person} on {formatDate(w.date)} wasn&apos;t marked done.</span>
                     <form action={setWalkDone.bind(null, w.id, true)}><Button variant="ghost" size="sm" aria-label="Mark done"><Check className="size-4" /></Button></form>
                   </li>

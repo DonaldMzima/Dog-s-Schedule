@@ -12,10 +12,10 @@ export function FeedbackForm() {
       <label className="block text-sm text-muted">
         Your message
         <textarea name="message" required minLength={3} maxLength={2000} rows={5}
-          className="mt-1.5 w-full rounded-xl border border-line bg-surface-2 p-3 text-ink outline-none focus:border-amber" />
+          className="mt-1.5 w-full rounded-xl border border-line bg-surface-2 p-3 text-ink outline-none focus:border-brand" />
       </label>
       <Button disabled={pending}>{pending ? "Sending..." : "Send feedback"}</Button>
-      {state.message && <p role="status" className={cn("text-sm", state.ok ? "text-mint" : "text-danger")}>{state.message}</p>}
+      {state.message && <p role="status" className={cn("text-sm", state.ok ? "text-fresh" : "text-danger")}>{state.message}</p>}
     </form>
   );
 }

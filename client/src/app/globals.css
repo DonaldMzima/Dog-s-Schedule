@@ -5,32 +5,36 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f7f8fc;
+  /* "Jacaranda & fynbos": Joburg's purple jacarandas and Cape fynbos lime, on warm paper */
+  --bg: #fbf8f3;
   --surface: #ffffff;
-  --surface-2: #eef1f8;
-  --line: #dde2ee;
-  --ink: #0b1020;
-  --muted: #5a6480;
-  --amber: #ffb547;
-  --amber-ink: #9a5b00;
-  --mint: #0e8f66;
-  --danger: #c2334a;
-  --map: #e6ebf5;
-  --street: #d2d9e8;
+  --surface-2: #f3eef8;
+  --line: #e4dcec;
+  --ink: #1d1529;
+  --muted: #6b6178;
+  --brand: #a98bff;
+  --brand-hover: #b9a0ff;
+  --brand-ink: #5b36d6;
+  --on-brand: #160f22;
+  --fresh: #4a7300;
+  --danger: #c0264a;
+  --map: #efe9f6;
+  --street: #ddd3ea;
 }
 
 .dark {
-  --bg: #0b1020;
-  --surface: #131a2e;
-  --surface-2: #1a2340;
-  --line: #26304d;
-  --ink: #eef1f8;
-  --muted: #9aa4bf;
-  --amber-ink: #ffb547;
-  --mint: #4be3b0;
-  --danger: #ff8a8a;
-  --map: #101731;
-  --street: #1e2847;
+  /* plum-ink night */
+  --bg: #120e1a;
+  --surface: #1b1526;
+  --surface-2: #251d33;
+  --line: #342a46;
+  --ink: #f4efe8;
+  --muted: #aaa0ba;
+  --brand-ink: #bda6ff;
+  --fresh: #c8f169;
+  --danger: #ff7a90;
+  --map: #191329;
+  --street: #2b2240;
 }
 
 @theme inline {
@@ -40,9 +44,11 @@
   --color-line: var(--line);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-amber: var(--amber);
-  --color-amber-ink: var(--amber-ink);
-  --color-mint: var(--mint);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-hover: var(--brand-hover);
+  --color-on-brand: var(--on-brand);
+  --color-fresh: var(--fresh);
   --color-danger: var(--danger);
   --color-map: var(--map);
   --color-street: var(--street);
