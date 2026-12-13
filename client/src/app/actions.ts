@@ -20,7 +20,7 @@ export async function bookWalk(_prev: ActionState, form: FormData): Promise<Acti
   const user = await getSessionUser();
   const parsed = bookingSchema.safeParse({
     service: form.get("service"),
-    dogs: form.getAll("dogs"),
+    dogs: form.getAll("dogs").filter((d) => typeof d === "string" && d.trim()),
     date: form.get("date"),
     time: form.get("time"),
     repeat: form.get("repeat") === "on",
@@ -31,9 +31,9 @@ export async function bookWalk(_prev: ActionState, form: FormData): Promise<Acti
   // Email comes from the session, never from the form.
   await gql(
     `mutation ($o: schedules_insert_input!) { insert_schedules_one(object: $o) { id } }`,
-    { o: { person: user.name, dog: dogs.join(", "), date, email: user.email } },
+    { o: { person: "Unassigned", dog: dogs.join(", "), date, email: user.email } },
   );
-  revalidatePath("/dashboard/schedule");
+  revalidatePath("/", "layout");
   return { ok: true, message: "Walk booked. We'll confirm on WhatsApp." };
 }
 
@@ -52,7 +52,7 @@ export async function createWalk(form: FormData) {
   const walk = read(form);
   if (!walk.success) return;
   await gql(`mutation ($o: schedules_insert_input!) { insert_schedules_one(object: $o) { id } }`, { o: { ...walk.data, email: user.email } });
-  revalidatePath("/dashboard/schedule");
+  revalidatePath("/", "layout");
 }
 
 export async function editWalk(id: string, form: FormData) {
@@ -63,7 +63,7 @@ export async function editWalk(id: string, form: FormData) {
     `mutation ($where: schedules_bool_exp!, $set: schedules_set_input!) { update_schedules(where: $where, _set: $set) { affected_rows } }`,
     { where: ownedBy(user, idSchema.parse(id)), set: walk.data },
   );
-  revalidatePath("/dashboard/schedule");
+  revalidatePath("/", "layout");
 }
 
 export async function sendFeedback(_prev: ActionState, form: FormData): Promise<ActionState> {
@@ -80,7 +80,7 @@ export async function setWalkDone(id: string, done: boolean) {
     `mutation ($where: schedules_bool_exp!, $done: Boolean!) { update_schedules(where: $where, _set: { isCompleted: $done }) { affected_rows } }`,
     { where: ownedBy(user, idSchema.parse(id)), done: z.boolean().parse(done) },
   );
-  revalidatePath("/dashboard/schedule");
+  revalidatePath("/", "layout");
 }
 
 export async function deleteWalk(id: string) {
@@ -89,5 +89,5 @@ export async function deleteWalk(id: string) {
     `mutation ($where: schedules_bool_exp!) { delete_schedules(where: $where) { affected_rows } }`,
     { where: ownedBy(user, idSchema.parse(id)) },
   );
-  revalidatePath("/dashboard/schedule");
+  revalidatePath("/", "layout");
 }
