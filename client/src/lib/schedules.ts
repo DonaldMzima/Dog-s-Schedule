@@ -6,7 +6,7 @@ export type Schedule = { id: string; person: string; dog: string; date: string; 
 
 const FIELDS = "id person dog date isCompleted";
 
-/** Owners see every walk; everyone else only sees walks booked with their own email. */
+/** Walks between two dates (inclusive). Owners see every walk; everyone else only their own. */
 export async function listSchedules(from: string, to: string) {
   const user = await getSessionUser();
   const where = { date: { _gte: from, _lte: to }, ...(user.role === "owner" ? {} : { email: { _eq: user.email } }) };
@@ -14,10 +14,10 @@ export async function listSchedules(from: string, to: string) {
     `query ($where: schedules_bool_exp!) { schedules(where: $where, order_by: { date: asc }) { ${FIELDS} } }`,
     { where },
   );
-  return data.schedules;
+  return data.schedules.map((s) => ({ ...s, isCompleted: Boolean(s.isCompleted) }));
 }
 
-/** The WHERE clause every write uses, so a client can only touch their own rows. */
+/** The WHERE clause every write uses, so a user can only touch their own rows. */
 export function ownedBy(user: Awaited<ReturnType<typeof getSessionUser>>, id: string) {
   return { id: { _eq: id }, ...(user.role === "owner" ? {} : { email: { _eq: user.email } }) };
 }

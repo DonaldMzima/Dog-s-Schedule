@@ -12,7 +12,7 @@ export function PhoneShell({ role, tabs, root, children }: { role?: Role; tabs: 
           <RoleGate role={role}>{children}</RoleGate>
         </Suspense>
       </main>
-      <TabBar items={tabs} root={root} />
+      <Suspense><TabBar items={tabs} root={root} /></Suspense>
     </div>
   );
 }

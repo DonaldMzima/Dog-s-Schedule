@@ -1,6 +1,6 @@
 import { Button } from "./ui/button";
 
-const field = "w-full rounded-lg border border-line bg-surface px-2.5 py-2 text-sm text-ink outline-none focus:border-amber";
+const field = "w-full rounded-lg border border-line bg-surface px-2.5 py-2 text-sm text-ink outline-none focus:border-brand";
 
 type Walk = { person: string; dog: string; date: string };
 
