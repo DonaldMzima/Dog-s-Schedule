@@ -49,7 +49,7 @@ export default async function InsightsPage() {
           </div>
 
           <div className="flex flex-wrap gap-5">
-            <Card className="min-w-0 flex-[2_1_560px] p-6">
+            <Card className="min-w-0 flex-[2_1_560px] self-start p-6">
               <h2 className="text-xl font-semibold">Walks per week</h2>
               <p className="text-sm text-muted">{walks.length} walks in total</p>
               <div className="mt-6 flex h-64 items-end gap-3" role="img" aria-label={`Walks per week, from ${weeks[0].walks} to ${last}`}>
