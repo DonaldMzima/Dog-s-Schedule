@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Empty } from "@/components/empty";
-import { MotionDiv, ProgressRing } from "@/components/motion";
+import { ProgressRing } from "@/components/progress-ring";
 import { Button } from "@/components/ui/button";
 import { Avatar, Card } from "@/components/ui/card";
 import { getSessionUser } from "@/lib/auth";
@@ -27,7 +27,7 @@ export default async function WalkerToday() {
       {walks.length === 0 && <Empty title="No walks today" text="Enjoy the day off. New walks will appear here." cta={false} />}
 
       {next && (
-        <MotionDiv initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+        <div>
           <Card className="border-brand p-5">
             <p className="text-sm font-semibold tracking-wide text-brand-ink">UP NEXT</p>
             <div className="mt-4 flex items-center gap-3.5">
@@ -36,7 +36,7 @@ export default async function WalkerToday() {
             </div>
             <Button className="mt-5 w-full" size="lg" asChild><Link href={`/walker/walk?id=${next.id}`}>Start walk</Link></Button>
           </Card>
-        </MotionDiv>
+        </div>
       )}
 
       {walks.length > 0 && (

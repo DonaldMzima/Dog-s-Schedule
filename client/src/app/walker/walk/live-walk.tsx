@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { setWalkDone } from "@/app/actions";
 import { Button } from "@/components/ui/button";
-import { WalkMap } from "@/components/walk-map";
+import { RealMap } from "@/components/real-map";
 import { cn } from "@/lib/utils";
 
 const moods = ["Calm", "Happy", "Zoomies"] as const;
@@ -25,6 +25,7 @@ export function LiveWalk({ id, dog, done }: { id: string; dog: string; done: boo
   const [mood, setMood] = useState<(typeof moods)[number]>("Happy");
   const [ended, setEnded] = useState(done);
   const [saving, startSaving] = useTransition();
+  const [route, setRoute] = useState<[number, number][]>([]);
   const lastPoint = useRef<GeolocationCoordinates | null>(null);
 
   useEffect(() => {
@@ -33,8 +34,10 @@ export function LiveWalk({ id, dog, done }: { id: string; dog: string; done: boo
     const watch = navigator.geolocation?.watchPosition(
       ({ coords }) => {
         setGps("on");
-        if (lastPoint.current && coords.accuracy < 50) setDistance((d) => d + km(lastPoint.current!, coords));
+        if (coords.accuracy > 50) return;
+        if (lastPoint.current) setDistance((d) => d + km(lastPoint.current!, coords));
         lastPoint.current = coords;
+        setRoute((r) => [...r, [coords.longitude, coords.latitude]]);
       },
       () => setGps("off"),
       { enableHighAccuracy: true },
@@ -49,7 +52,7 @@ export function LiveWalk({ id, dog, done }: { id: string; dog: string; done: boo
 
   return (
     <div>
-      <WalkMap className="h-[340px]" live={!ended} />
+      <RealMap className="h-[340px]" route={route} marker={route.at(-1)} follow={!ended} zoom={16} label="Live map of this walk" />
       <div className="relative -mt-7 space-y-4 rounded-t-3xl bg-bg p-5">
         <div className="mx-auto h-1 w-10 rounded bg-line" />
         <div className="flex items-end justify-between">

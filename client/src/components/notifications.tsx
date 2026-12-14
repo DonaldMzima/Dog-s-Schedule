@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
 import { Bell, BellRing } from "lucide-react";
 import { Button } from "./ui/button";
 import type { Notice } from "@/lib/notifications";
@@ -53,19 +52,14 @@ export function NotificationBell({ notices, align = "left" }: { notices: Notice[
   return (
     <div ref={box} className="relative">
       <Button variant="ghost" size="icon" aria-label={`Notifications${unread.length ? `, ${unread.length} new` : ""}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <motion.span animate={unread.length ? { rotate: [0, -14, 12, -8, 0] } : {}} transition={{ duration: 0.8, repeat: unread.length ? Infinity : 0, repeatDelay: 4 }}>
-          {unread.length ? <BellRing className="size-5" /> : <Bell className="size-5" />}
-        </motion.span>
+        {unread.length ? <BellRing className="size-5" /> : <Bell className="size-5" />}
         {unread.length > 0 && (
           <span className="absolute right-1.5 top-1.5 grid min-w-4 place-items-center rounded-full bg-danger px-1 text-[10px] font-bold text-white">{unread.length}</span>
         )}
       </Button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.97 }}
-            transition={{ duration: 0.18 }}
+      {open && (
+          <div
             className={cn("absolute top-12 z-50 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/30", align === "right" ? "right-0" : "left-0")}
           >
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
@@ -90,9 +84,8 @@ export function NotificationBell({ notices, align = "left" }: { notices: Notice[
                 Turn on desktop alerts
               </button>
             )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </div>
   );
 }

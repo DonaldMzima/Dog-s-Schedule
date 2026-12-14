@@ -1,5 +1,4 @@
 import { Empty } from "@/components/empty";
-import { MotionDiv, NumberTicker } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
 import { Avatar, Card, Stat } from "@/components/ui/card";
 import { addDays, formatDate, mondayOf, getToday } from "@/lib/dates";
@@ -42,9 +41,9 @@ export default async function InsightsPage() {
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <Stat label="Walks this week" value={<NumberTicker value={last} />} note={signed(last - prev)} />
-            <Stat label="Completion rate" value={<><NumberTicker value={pct(past.length - missed, past.length)} />%</>} tone="fresh" note="of walks up to today" />
-            <Stat label="Active pets" value={<NumberTicker value={activeDogs} />} note="walked in the last 30 days" />
+            <Stat label="Walks this week" value={last} note={signed(last - prev)} />
+            <Stat label="Completion rate" value={<>{pct(past.length - missed, past.length)}%</>} tone="fresh" note="of walks up to today" />
+            <Stat label="Active pets" value={activeDogs} note="walked in the last 30 days" />
             <Stat label="Missed walks" value={missed} tone={missed ? "brand" : undefined} note="past walks not marked done" />
           </div>
 
@@ -58,9 +57,7 @@ export default async function InsightsPage() {
                   return (
                     <div key={w.from} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
                       <span className={current ? "text-sm font-bold text-brand-ink" : "text-xs text-muted"}>{w.walks}</span>
-                      <MotionDiv className={current ? "w-full rounded-md bg-brand" : "w-full rounded-md bg-line"}
-                        initial={{ height: 0 }} whileInView={{ height: `${(w.walks / max) * 80}%` }} viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: i * 0.05 }} />
+                      <div className={current ? "w-full rounded-md bg-brand" : "w-full rounded-md bg-line"} style={{ height: `${(w.walks / max) * 80}%` }} />
                       <span className="text-[11px] text-muted">{formatDate(w.from, { day: "numeric", month: "short" })}</span>
                     </div>
                   );
@@ -76,8 +73,7 @@ export default async function InsightsPage() {
                     <li key={d.name}>
                       <div className="flex justify-between text-sm"><span>{d.name}</span><span className="text-muted">{d.n} walks</span></div>
                       <div className="mt-1.5 h-2.5 rounded-full bg-surface-2">
-                        <MotionDiv className={i === 0 ? "h-full rounded-full bg-brand" : "h-full rounded-full bg-fresh"}
-                          initial={{ width: 0 }} whileInView={{ width: `${(d.n / dogCounts[0].n) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.7 }} />
+                        <div className={i === 0 ? "h-full rounded-full bg-brand" : "h-full rounded-full bg-fresh"} style={{ width: `${(d.n / dogCounts[0].n) * 100}%` }} />
                       </div>
                     </li>
                   ))}

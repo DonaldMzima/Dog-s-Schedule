@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { Empty } from "@/components/empty";
-import { Reveal } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { Avatar, Badge, Card } from "@/components/ui/card";
-import { WalkMap } from "@/components/walk-map";
+import { RealMap } from "@/components/real-map";
 import { addDays, formatDate, getToday } from "@/lib/dates";
 import { listSchedules } from "@/lib/schedules";
 import { dogsOf } from "@/lib/stats";
@@ -30,12 +29,12 @@ export default async function ReportCard({ params }: PageProps<"/portal/report/[
         <Button variant="outline" size="icon" asChild aria-label="Back"><Link href="/portal"><ChevronLeft className="size-5" /></Link></Button>
         <span className="text-sm text-muted">{formatDate(walk.date, { weekday: "long", day: "numeric", month: "long" })}</span>
       </div>
-      <Reveal>
+      <div>
         <h1 className="text-3xl font-bold leading-tight">
           {walk.dog} {walk.isCompleted ? <>had a <span className="text-brand-ink">great</span> walk</> : "is booked for a walk"}
         </h1>
-      </Reveal>
-      <Card className="overflow-hidden"><WalkMap className="h-44" live={false} /></Card>
+      </div>
+      <Card className="overflow-hidden"><RealMap className="h-44" interactive={false} zoom={14} label="Street map of the walk area" /></Card>
 
       <div className="grid grid-cols-2 gap-2 text-center">
         {dogs.map((d) => (

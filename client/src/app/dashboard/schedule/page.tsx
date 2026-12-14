@@ -26,7 +26,7 @@ function WalkChip({ w, suggestions, compact }: { w: Schedule; suggestions: Sugge
   return (
     <WalkDialog walk={w} suggestions={suggestions} label={`Edit walk: ${w.dog} with ${w.person}`}
       className={cn(
-        "w-full rounded-lg border-l-[3px] bg-surface-2 text-left transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/10",
+        "w-full rounded-lg border-l-[3px] bg-surface-2 text-left transition-colors hover:bg-surface",
         w.isCompleted ? "border-fresh opacity-70" : "border-brand",
         compact ? "px-2 py-1 text-xs" : "p-2.5",
       )}>
@@ -80,7 +80,7 @@ export default async function SchedulePage({ searchParams }: PageProps<"/dashboa
         <Button variant="outline" asChild><Link href={`?view=${view}`}>Today</Link></Button>
         <Button variant="outline" size="icon" asChild aria-label="Next"><Link href={`?view=${view}&at=${next}`}><ChevronRight className="size-5" /></Link></Button>
         <WalkDialog walk={{ person: "", dog: "", date: today }} suggestions={suggestions}
-          className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand px-4 font-semibold text-on-brand transition hover:bg-brand-hover active:scale-[.98]">
+          className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand px-4 font-semibold text-on-brand transition-colors hover:bg-brand-hover">
           <Plus className="size-4" aria-hidden /> New walk
         </WalkDialog>
       </PageHeader>

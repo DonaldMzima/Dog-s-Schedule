@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { Empty } from "@/components/empty";
-import { Reveal } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { Avatar, Badge, Card } from "@/components/ui/card";
-import { WalkMap } from "@/components/walk-map";
+import { RealMap } from "@/components/real-map";
 import { getSessionUser } from "@/lib/auth";
 import { addDays, formatDate, getToday } from "@/lib/dates";
 import { listSchedules } from "@/lib/schedules";
@@ -21,7 +20,7 @@ export default async function PortalHome() {
   return (
     <div>
       <div className="relative">
-        <WalkMap className="h-[300px]" live={next?.date === today} />
+        <RealMap className="h-[300px]" interactive={false} label="Street map of the walk area" />
         <div className="absolute inset-x-5 top-5 flex items-center justify-between">
           <span className="rounded-full border border-line bg-bg/85 px-3.5 py-2 text-sm font-semibold backdrop-blur">Hi {user.name}</span>
         </div>
@@ -29,14 +28,14 @@ export default async function PortalHome() {
       <div className="relative -mt-7 space-y-5 rounded-t-3xl bg-bg p-5">
         <div className="mx-auto h-1 w-10 rounded bg-line" />
         {next ? (
-          <Reveal>
+          <div>
             <p className="text-sm text-muted">{next.date === today ? "Today" : "Next walk"}</p>
             <h1 className="text-2xl font-bold">{next.dog} · {formatDate(next.date)}</h1>
             <div className="mt-3 flex items-center gap-3">
               <Avatar name={next.person} className="size-11" />
               <div><p className="font-semibold">{next.person}</p><p className="text-sm text-muted">Your walker</p></div>
             </div>
-          </Reveal>
+          </div>
         ) : (
           <Empty title="No walks booked" text="Book your next walk in a few taps." cta={false} />
         )}
