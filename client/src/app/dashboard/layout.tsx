@@ -1,12 +1,9 @@
 import { Suspense } from "react";
 import { UserButton } from "@clerk/nextjs";
 import { Logo } from "@/components/logo";
-import { Notices } from "@/components/notices";
-import { NotificationBell } from "@/components/notifications";
 import { SignOut } from "@/components/sign-out";
 import { SideNav, type NavItem } from "@/components/nav";
 import { Loading, RoleGate } from "@/components/role-gate";
-import { ThemeToggle } from "@/components/theme";
 
 const items: NavItem[] = [
   { href: "/dashboard", label: "Today", icon: "LayoutGrid" },
@@ -24,11 +21,7 @@ export default function DashboardLayout({ children }: LayoutProps<"/dashboard">)
       <aside className="flex w-full flex-col gap-6 border-line p-4 md:sticky md:top-0 md:h-screen md:w-64 md:border-r md:py-6">
         <div className="flex items-center justify-between px-2">
           <Logo href="/dashboard" />
-          <div className="flex items-center">
-            <Suspense fallback={<NotificationBell notices={[]} />}><Notices /></Suspense>
-            <ThemeToggle />
-            <span className="md:hidden"><SignOut compact /></span>
-          </div>
+          <span className="md:hidden"><SignOut compact /></span>
         </div>
         <Suspense><SideNav items={items} root="/dashboard" /></Suspense>
         <div className="mt-auto hidden space-y-3 md:block">

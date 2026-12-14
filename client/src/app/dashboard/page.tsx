@@ -3,7 +3,6 @@ import { Plus } from "lucide-react";
 import { WalkDialog } from "@/components/walk-dialog";
 import { DoneButton } from "@/components/done-button";
 import { Empty } from "@/components/empty";
-import { MotionDiv } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
 import { Avatar, Badge, Card, Stat } from "@/components/ui/card";
 import { getSessionUser } from "@/lib/auth";
@@ -32,7 +31,7 @@ export default async function TodayPage() {
     <div className="space-y-6">
       <PageHeader eyebrow={formatDate(today, { weekday: "long", day: "numeric", month: "long" })} title={`Hello, ${user.name}`}>
         <WalkDialog walk={{ person: "", dog: "", date: today }} suggestions={suggestions}
-          className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand px-4 font-semibold text-on-brand transition hover:bg-brand-hover active:scale-[.98]">
+          className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand px-4 font-semibold text-on-brand transition-colors hover:bg-brand-hover">
           <Plus className="size-4" aria-hidden /> New walk
         </WalkDialog>
       </PageHeader>
@@ -51,21 +50,20 @@ export default async function TodayPage() {
             <Empty title="No walks today" text="Walks booked for today will show here, grouped by walker." />
           ) : (
             <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
-              {lanes.map(([walker, list], li) => (
+              {lanes.map(([walker, list]) => (
                 <Card key={walker} className="flex flex-col gap-2.5 p-3.5">
                   <div className="flex items-center gap-2.5">
                     <Avatar name={walker} />
                     <div><p className="font-semibold">{walker}</p><p className="text-sm text-muted">{list.length} walk{list.length > 1 && "s"}</p></div>
                   </div>
-                  {list.map((w, i) => (
-                    <MotionDiv key={w.id} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: li * 0.1 + i * 0.06 }}
-                      className={cn("flex items-center justify-between gap-2 rounded-xl border bg-surface-2 p-3.5", w.isCompleted ? "border-line" : "border-brand")}>
+                  {list.map((w) => (
+                    <div key={w.id} className={cn("flex items-center justify-between gap-2 rounded-xl border bg-surface-2 p-3.5", w.isCompleted ? "border-line" : "border-brand")}>
                       <div className="min-w-0">
                         <WalkDialog walk={w} suggestions={suggestions} label={`Edit ${w.dog}`} className={cn("block text-left font-semibold hover:text-brand-ink", w.isCompleted && "text-muted line-through")}>{w.dog}</WalkDialog>
                         <Badge tone={w.isCompleted ? "fresh" : "brand"} className="mt-1">{w.isCompleted ? "Done" : "To do"}</Badge>
                       </div>
                       <DoneButton id={w.id} done={w.isCompleted} />
-                    </MotionDiv>
+                    </div>
                   ))}
                 </Card>
               ))}

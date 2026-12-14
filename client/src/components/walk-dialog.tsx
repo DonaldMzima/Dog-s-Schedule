@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "motion/react";
 import { Check, Trash2, Undo2, X } from "lucide-react";
 import { toast } from "sonner";
 import { deleteWalk, saveWalk, setWalkDone, type ActionState } from "@/app/actions";
@@ -21,7 +20,7 @@ type Props = {
 
 const field = "mt-1.5 w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-ink outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/20";
 
-/** Button that opens an animated modal to add or edit a walk. */
+/** Button that opens an modal to add or edit a walk. */
 export function WalkDialog({ walk, suggestions, className, label, children }: Props) {
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
@@ -65,21 +64,15 @@ export function WalkDialog({ walk, suggestions, className, label, children }: Pr
       <button ref={trigger} type="button" aria-label={label} onClick={() => setOpen(true)} className={className}>
         {children}
       </button>
-      {isClient &&
+      {isClient && open &&
         createPortal(
-          <AnimatePresence>
-            {open && (
-              <motion.div className="fixed inset-0 z-50 grid place-items-center p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <div className="fixed inset-0 z-50 grid place-items-center p-4">
                 <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={close} aria-hidden />
-                <motion.div
+                <div
                   role="dialog"
                   aria-modal="true"
                   aria-labelledby={titleId}
                   className="relative w-full max-w-md rounded-3xl border border-line bg-surface p-6 shadow-2xl shadow-black/40"
-                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 16, scale: 0.97 }}
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 >
                   <div className="flex items-start justify-between">
                     <div>
@@ -124,10 +117,8 @@ export function WalkDialog({ walk, suggestions, className, label, children }: Pr
                       )}
                     </div>
                   </form>
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>,
+                </div>
+              </div>,
           document.body,
         )}
     </>

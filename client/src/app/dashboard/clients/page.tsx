@@ -21,7 +21,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/dashboar
   const active = (d: (typeof all)[number]) => Boolean(d.next || (d.last && d.last >= addDays(today, -30)));
   const walkers = new Set(all.flatMap((d) => d.walkers));
   const suggestions = { walkers: [...walkers].filter((w) => w !== "Unassigned"), pets: all.map((d) => d.name) };
-  const primary = "inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 font-semibold text-on-brand transition hover:bg-brand-hover active:scale-[.98]";
+  const primary = "inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 font-semibold text-on-brand transition-colors hover:bg-brand-hover";
 
   return (
     <div className="space-y-6">

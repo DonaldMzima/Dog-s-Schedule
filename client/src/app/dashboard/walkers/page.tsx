@@ -1,5 +1,4 @@
 import { Empty } from "@/components/empty";
-import { MotionDiv } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
 import { Avatar, Badge, Card } from "@/components/ui/card";
 import { WalkDialog } from "@/components/walk-dialog";
@@ -49,9 +48,9 @@ export default async function WalkersPage() {
         <Empty title="No walkers yet" text="Walkers appear here as soon as you give them a walk." />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {walkers.map((w, i) => (
-            <MotionDiv key={w.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}>
-              <Card className="h-full p-5 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-xl hover:shadow-brand/5">
+          {walkers.map((w) => (
+            <div key={w.name}>
+              <Card className="h-full p-5 transition-colors hover:border-brand/40">
                 <div className="flex items-center gap-3">
                   <Avatar name={w.name} className="size-12 text-lg" />
                   <div className="flex-1"><h2 className="text-lg font-semibold">{w.name}</h2><p className="text-sm text-muted">{w.pets} pets</p></div>
@@ -68,7 +67,7 @@ export default async function WalkersPage() {
                   Give {w.name} a walk
                 </WalkDialog>
               </Card>
-            </MotionDiv>
+            </div>
           ))}
         </div>
       )}

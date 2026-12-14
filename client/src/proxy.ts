@@ -12,7 +12,10 @@ export default clerkMiddleware(
     // Clerk merges its own domains into this policy.
     contentSecurityPolicy: {
       directives: {
-        "img-src": ["'self'", "data:", "https://img.clerk.com"],
+        "img-src": ["'self'", "data:", "blob:", "https://img.clerk.com", "https://tiles.openfreemap.org"],
+        // Street map tiles, styles and fonts (OpenFreeMap) and the map's web workers.
+        "connect-src": ["https://tiles.openfreemap.org"],
+        "worker-src": ["'self'", "blob:"],
         "frame-ancestors": ["'none'"],
         "object-src": ["'none'"],
         "base-uri": ["'self'"],
